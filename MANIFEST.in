@@ -1,0 +1,8 @@
+include CHANGELOG.md
+# The sdist carries only the installable package. Generators, the OpenAPI spec, tests and
+# examples live in the repository.
+prune examples
+prune scripts
+prune spec
+prune tests
+prune .github

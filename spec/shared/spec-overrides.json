@@ -1,0 +1,23 @@
+{
+  "$comment": "Spec defects confirmed against live API responses. The generator applies these on top of the OpenAPI document. Re-verify every entry on each spec bump: drop entries Torn has fixed.",
+  "overrides": [
+    {
+      "schema": "TornItemStatsResponse",
+      "property": "itemdetails",
+      "change": "wire_name",
+      "wire_name": "itemstats",
+      "evidence": "GET /v2/torn/{ids}/itemstats returns the list under 'itemstats', not 'itemdetails' (live validation, spec 6.21.0, 2026-11-27; spec 6.22.0 still documents 'itemdetails')",
+      "since": "6.21.0"
+    },
+    {
+      "schema": "TornItemStats",
+      "property": "name",
+      "change": "type",
+      "schema_override": {
+        "type": "string"
+      },
+      "evidence": "GET /v2/torn/{ids}/itemstats returns item names (e.g. 'Katana') in 'name', not TornItemStatTitleEnum values (live validation, spec 6.21.0, 2026-11-27; unchanged at 6.22.0)",
+      "since": "6.21.0"
+    }
+  ]
+}

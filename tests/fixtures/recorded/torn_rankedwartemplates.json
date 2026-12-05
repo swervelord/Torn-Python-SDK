@@ -1,0 +1,20 @@
+{
+  "rankedwartemplates": {
+    "modes": [
+      {
+        "name": "Tug of War",
+        "description": null
+      }
+    ],
+    "rules": [
+      {
+        "name": "50% Reduced score requirement",
+        "description": null
+      },
+      {
+        "name": "Day War",
+        "description": "If no faction reaches the target within 24 hours, the highest scoring faction wins"
+      }
+    ]
+  }
+}
