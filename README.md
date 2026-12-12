@@ -2,23 +2,23 @@
 
 Typed sync and async Python clients for the official [Torn API](https://www.torn.com/swagger.php), with key rotation, rate limiting, batching and pagination built in.
 
-Supports Torn API v2 **6.22.0**, plus the v1 selections that v2 does not serve yet: **249 exact operations**, **775 component schemas**, **214 selection helpers**, **71 paginated operations** and **3 CSV operations**. Python 3.10 to 3.14. Fully typed (ships `py.typed`; the package itself is checked with `mypy --strict`).
+Supports Torn API v2 **6.24.1**, plus the v1 selections that v2 does not serve yet: **250 exact operations**, **786 component schemas**, **215 selection helpers**, **72 paginated operations** and **3 CSV operations**. Python 3.10 to 3.14. Fully typed (ships `py.typed`; the package itself is checked with `mypy --strict`).
 
 ## Install
 
 The package is not on PyPI yet. Install the tagged release from GitHub:
 
 ```sh
-pip install "torn-python-sdk @ git+https://github.com/swervelord/Torn-Python-SDK@v1.0.0"
+pip install "torn-python-sdk @ git+https://github.com/swervelord/Torn-Python-SDK@v1.1.0"
 ```
 
 With uv:
 
 ```sh
-uv add "torn-python-sdk @ git+https://github.com/swervelord/Torn-Python-SDK@v1.0.0"
+uv add "torn-python-sdk @ git+https://github.com/swervelord/Torn-Python-SDK@v1.1.0"
 ```
 
-In a `requirements.txt`, or in the `dependencies` list of a `pyproject.toml`, use the same string: `torn-python-sdk @ git+https://github.com/swervelord/Torn-Python-SDK@v1.0.0`. The distribution is called `torn-python-sdk`; you import `torn_sdk`. Runtime dependencies are `httpx`, `pydantic` 2 and `typing-extensions`.
+In a `requirements.txt`, or in the `dependencies` list of a `pyproject.toml`, use the same string: `torn-python-sdk @ git+https://github.com/swervelord/Torn-Python-SDK@v1.1.0`. The distribution is called `torn-python-sdk`; you import `torn_sdk`. Runtime dependencies are `httpx`, `pydantic` 2 and `typing-extensions`.
 
 ## Quickstart
 
@@ -191,7 +191,7 @@ Every operation whose response carries `_metadata.links` has a `*_pages` method 
 
 ```python
 from torn_sdk import TornClient
-from torn_sdk.operations import GetMyAttacksParams, GetMyFactionNewsParams, GetMyLogsParams
+from torn_sdk.operations import GetMyAttacksParams, GetMyFactionNewsParams, GetMyLogsParams, SearchForumPostsParams
 
 with TornClient.from_env() as torn:
     # Your last 200 attacks (limited key).
@@ -207,6 +207,15 @@ with TornClient.from_env() as torn:
     # Your activity log (full key).
     for log in torn.get_my_logs_items(GetMyLogsParams(limit=50), max_pages=2):
         print(log.timestamp, log.details.title)
+
+    # Attacks by ID instead of timestamp: with sortby="id", from/to are attack IDs.
+    for attack in torn.get_my_attacks_items(GetMyAttacksParams(sortby="id", from_=1_000_000, sort="ASC"), max_pages=2):
+        print(attack.id, attack.result)
+
+    # Forum search (public key): 20 posts per page, at most 20 searches per player per minute.
+    search = SearchForumPostsParams(name='+xanax -sell "buy now"', filters="titles")
+    for post in torn.search_forum_posts_items(search, max_pages=2):
+        print(post.thread_title, post.author.username)
 ```
 
 The async client has the same methods; iterate them with `async for`. `raw_pages(path)` and `raw_items(path)` walk any path as JSON. Page links are only followed on the configured API origin, and the key stays in the header.
@@ -232,6 +241,8 @@ with TornClient.from_env() as torn:
             print(f"Torn request failed ({error.kind}): {error}")
 ```
 
+Torn currently answers errors with HTTP 200. `RuntimeConfig(http_status_codes=True)` (or `TORN_HTTP_STATUS_CODES=true`) sends `X-Http-Status-Codes: true` on v2 requests so errors carry their real status; Torn plans this as the v2 default on June 1, 2027. Either way the JSON error body becomes an `ApiError` with `code` and the HTTP `status`; a non-JSON error response is an `HttpError`.
+
 The codes you will meet most often, and what the SDK does with each:
 
 | Code | Meaning | SDK behaviour |
@@ -251,7 +262,7 @@ The codes you will meet most often, and what the SDK does with each:
 
 ## Rate limits & retries
 
-Torn allows **100 requests per minute per key**, and all keys of one player share that limit. The SDK keeps a rolling 60-second budget per key. When the budget is spent it **waits** for the window to free up instead of sending a request Torn would reject, and with several keys it uses whichever one has budget left. Keys of the same player share one budget when you declare `Key(key, owner=player_id)` or pass `detect_key_owners=True` (one `key/info` call per key). All keys also share a per-IP budget of 5000 requests per minute.
+Torn allows **100 requests per user per rolling 60 seconds**, shared by all keys of that player, and **5,000 per IP per rolling 60 seconds**. Each request ages out on its own; there is no fixed-minute reset. The SDK keeps a rolling 60-second budget per key. When the budget is spent it **waits** for the window to free up instead of sending a request Torn would reject, and with several keys it uses whichever one has budget left. Keys of the same player share one budget when you declare `Key(key, owner=player_id)` or pass `detect_key_owners=True` (one `key/info` call per key). All keys also share a rolling per-IP budget of 5000 requests. These budgets are local to the process: other processes or services using the same player's keys or the same IP are invisible to it, and a key whose owner is unknown is budgeted on its own. Torn logs requests it answers from its own cache (`is_cached` in `key/log`), but those do not use key quota; responses from the SDK's optional cache make no request at all.
 
 To stop a Discord command or a web request from waiting too long, give the call a deadline:
 
@@ -357,7 +368,7 @@ print(f"Daily reset in {ms_until_tct_midnight() // 60000} minutes")
 
 ## Versioning
 
-The SDK follows semantic versioning. `torn_sdk.__version__` (also exported as `SDK_VERSION`) is sent in the default `User-Agent: Torn-Python-SDK/1.0.0`. `SPEC_VERSION` and `SPEC_SHA256` identify the Torn OpenAPI document the SDK was generated from. Everything is generated ahead of time and shipped in the package; nothing is read or downloaded at runtime. When Torn publishes a new API version, a new SDK release regenerates the models. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+The SDK follows semantic versioning. `torn_sdk.__version__` (also exported as `SDK_VERSION`) is sent in the default `User-Agent: Torn-Python-SDK/1.1.0`. `SPEC_VERSION` and `SPEC_SHA256` identify the Torn OpenAPI document the SDK was generated from. Everything is generated ahead of time and shipped in the package; nothing is read or downloaded at runtime. When Torn publishes a new API version, a new SDK release regenerates the models. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Regenerating from a new Torn API spec
 

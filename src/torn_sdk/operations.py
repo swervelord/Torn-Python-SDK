@@ -41,6 +41,7 @@ get_my_ammo: Operation[GetMyAmmoParams, models.UserAmmoResponse] = Operation(
 
 class GetMyAttacksParams(RequestParams):
     filters: list[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = Field(default=None)
+    sortby: Literal['timestamp', 'id'] | None = Field(default=None)
     limit: Annotated[int, Field(ge=1, le=100)] | None = Field(default=None)
     sort: Literal['DESC', 'ASC'] | None = Field(default=None)
     to: int | None = Field(default=None)
@@ -56,6 +57,7 @@ get_my_attacks: Operation[GetMyAttacksParams, models.AttacksResponse] = Operatio
     response=models.AttacksResponse,
     parameters=(
         Parameter('filters', 'query', False, (), 'form', False),
+        Parameter('sortby', 'query', False, ('timestamp', 'id'), None, True),
         Parameter('limit', 'query', False, (), None, True),
         Parameter('sort', 'query', False, ('DESC', 'ASC'), None, True),
         Parameter('to', 'query', False, (), None, True),
@@ -78,6 +80,7 @@ get_my_attacks: Operation[GetMyAttacksParams, models.AttacksResponse] = Operatio
 
 class GetMyAttacksSimplifiedParams(RequestParams):
     filters: list[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = Field(default=None)
+    sortby: Literal['timestamp', 'id'] | None = Field(default=None)
     limit: Annotated[int, Field(ge=1, le=1000)] | None = Field(default=None)
     sort: Literal['DESC', 'ASC'] | None = Field(default=None)
     to: int | None = Field(default=None)
@@ -93,6 +96,7 @@ get_my_attacks_simplified: Operation[GetMyAttacksSimplifiedParams, models.Attack
     response=models.AttacksFullResponse,
     parameters=(
         Parameter('filters', 'query', False, (), 'form', False),
+        Parameter('sortby', 'query', False, ('timestamp', 'id'), None, True),
         Parameter('limit', 'query', False, (), None, True),
         Parameter('sort', 'query', False, ('DESC', 'ASC'), None, True),
         Parameter('to', 'query', False, (), None, True),
@@ -2321,6 +2325,7 @@ get_my_reports: Operation[GetMyReportsParams, models.ReportsResponse] = Operatio
 
 class GetMyRevivesParams(RequestParams):
     filters: list[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = Field(default=None)
+    sortby: Literal['timestamp', 'id'] | None = Field(default=None)
     limit: Annotated[int, Field(ge=1, le=100)] | None = Field(default=None)
     sort: Literal['DESC', 'ASC'] | None = Field(default=None)
     to: int | None = Field(default=None)
@@ -2337,6 +2342,7 @@ get_my_revives: Operation[GetMyRevivesParams, models.RevivesResponse] = Operatio
     response=models.RevivesResponse,
     parameters=(
         Parameter('filters', 'query', False, (), 'form', False),
+        Parameter('sortby', 'query', False, ('timestamp', 'id'), None, True),
         Parameter('limit', 'query', False, (), None, True),
         Parameter('sort', 'query', False, ('DESC', 'ASC'), None, True),
         Parameter('to', 'query', False, (), None, True),
@@ -2360,6 +2366,7 @@ get_my_revives: Operation[GetMyRevivesParams, models.RevivesResponse] = Operatio
 
 class GetMyRevivesSimplifiedParams(RequestParams):
     filters: list[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = Field(default=None)
+    sortby: Literal['timestamp', 'id'] | None = Field(default=None)
     limit: Annotated[int, Field(ge=1, le=1000)] | None = Field(default=None)
     sort: Literal['DESC', 'ASC'] | None = Field(default=None)
     to: int | None = Field(default=None)
@@ -2376,6 +2383,7 @@ get_my_revives_simplified: Operation[GetMyRevivesSimplifiedParams, models.Revive
     response=models.RevivesFullResponse,
     parameters=(
         Parameter('filters', 'query', False, (), 'form', False),
+        Parameter('sortby', 'query', False, ('timestamp', 'id'), None, True),
         Parameter('limit', 'query', False, (), None, True),
         Parameter('sort', 'query', False, ('DESC', 'ASC'), None, True),
         Parameter('to', 'query', False, (), None, True),
@@ -2850,6 +2858,7 @@ get_my_faction_applications: Operation[GetMyFactionApplicationsParams, models.Fa
 
 class GetMyFactionAttacksParams(RequestParams):
     filters: list[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = Field(default=None)
+    sortby: Literal['timestamp', 'id'] | None = Field(default=None)
     limit: Annotated[int, Field(ge=1, le=100)] | None = Field(default=None)
     sort: Literal['DESC', 'ASC'] | None = Field(default=None)
     to: int | None = Field(default=None)
@@ -2865,6 +2874,7 @@ get_my_faction_attacks: Operation[GetMyFactionAttacksParams, models.AttacksRespo
     response=models.AttacksResponse,
     parameters=(
         Parameter('filters', 'query', False, (), 'form', False),
+        Parameter('sortby', 'query', False, ('timestamp', 'id'), None, True),
         Parameter('limit', 'query', False, (), None, True),
         Parameter('sort', 'query', False, ('DESC', 'ASC'), None, True),
         Parameter('to', 'query', False, (), None, True),
@@ -2887,6 +2897,7 @@ get_my_faction_attacks: Operation[GetMyFactionAttacksParams, models.AttacksRespo
 
 class GetMyFactionAttacksSimplifiedParams(RequestParams):
     filters: list[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = Field(default=None)
+    sortby: Literal['timestamp', 'id'] | None = Field(default=None)
     limit: Annotated[int, Field(ge=1, le=1000)] | None = Field(default=None)
     sort: Literal['DESC', 'ASC'] | None = Field(default=None)
     to: int | None = Field(default=None)
@@ -2902,6 +2913,7 @@ get_my_faction_attacks_simplified: Operation[GetMyFactionAttacksSimplifiedParams
     response=models.AttacksFullResponse,
     parameters=(
         Parameter('filters', 'query', False, (), 'form', False),
+        Parameter('sortby', 'query', False, ('timestamp', 'id'), None, True),
         Parameter('limit', 'query', False, (), None, True),
         Parameter('sort', 'query', False, ('DESC', 'ASC'), None, True),
         Parameter('to', 'query', False, (), None, True),
@@ -3251,6 +3263,7 @@ get_my_faction_crime_exp: Operation[GetMyFactionCrimeExpParams, models.FactionCr
 
 class GetMyFactionOrganizedCrimesParams(RequestParams):
     cat: Literal['all', 'recruiting', 'planning', 'failure', 'successful', 'expired', 'available', 'completed'] | None = Field(default=None)
+    sortby: Literal['created_at', 'executed_at', 'ready_at', 'expired_at'] | None = Field(default=None)
     filters: Literal['created_at', 'executed_at', 'ready_at', 'expired_at'] | None = Field(default=None)
     limit: Annotated[int, Field(ge=1, le=100)] | None = Field(default=None)
     offset: Annotated[int, Field(ge=0)] | None = Field(default=None)
@@ -3268,6 +3281,7 @@ get_my_faction_organized_crimes: Operation[GetMyFactionOrganizedCrimesParams, mo
     response=models.FactionCrimesResponse,
     parameters=(
         Parameter('cat', 'query', False, ('all', 'recruiting', 'planning', 'failure', 'successful', 'expired', 'available', 'completed'), None, True),
+        Parameter('sortby', 'query', False, ('created_at', 'executed_at', 'ready_at', 'expired_at'), None, True),
         Parameter('filters', 'query', False, ('created_at', 'executed_at', 'ready_at', 'expired_at'), None, True),
         Parameter('limit', 'query', False, (), None, True),
         Parameter('offset', 'query', False, (), None, True),
@@ -3887,6 +3901,7 @@ get_my_faction_reports: Operation[GetMyFactionReportsParams, models.ReportsRespo
 
 class GetMyFactionRevivesParams(RequestParams):
     filters: list[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = Field(default=None)
+    sortby: Literal['timestamp', 'id'] | None = Field(default=None)
     limit: Annotated[int, Field(ge=1, le=100)] | None = Field(default=None)
     sort: Literal['DESC', 'ASC'] | None = Field(default=None)
     to: int | None = Field(default=None)
@@ -3903,6 +3918,7 @@ get_my_faction_revives: Operation[GetMyFactionRevivesParams, models.RevivesRespo
     response=models.RevivesResponse,
     parameters=(
         Parameter('filters', 'query', False, (), 'form', False),
+        Parameter('sortby', 'query', False, ('timestamp', 'id'), None, True),
         Parameter('limit', 'query', False, (), None, True),
         Parameter('sort', 'query', False, ('DESC', 'ASC'), None, True),
         Parameter('to', 'query', False, (), None, True),
@@ -3926,6 +3942,7 @@ get_my_faction_revives: Operation[GetMyFactionRevivesParams, models.RevivesRespo
 
 class GetMyFactionRevivesSimplifiedParams(RequestParams):
     filters: list[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = Field(default=None)
+    sortby: Literal['timestamp', 'id'] | None = Field(default=None)
     limit: Annotated[int, Field(ge=1, le=1000)] | None = Field(default=None)
     sort: Literal['DESC', 'ASC'] | None = Field(default=None)
     to: int | None = Field(default=None)
@@ -3942,6 +3959,7 @@ get_my_faction_revives_simplified: Operation[GetMyFactionRevivesSimplifiedParams
     response=models.RevivesFullResponse,
     parameters=(
         Parameter('filters', 'query', False, (), 'form', False),
+        Parameter('sortby', 'query', False, ('timestamp', 'id'), None, True),
         Parameter('limit', 'query', False, (), None, True),
         Parameter('sort', 'query', False, ('DESC', 'ASC'), None, True),
         Parameter('to', 'query', False, (), None, True),
@@ -4565,6 +4583,7 @@ class GetFactionGenericParams(RequestParams):
     to: int | None = Field(default=None)
     cat: Literal['all', 'current'] | Literal['all', 'recruiting', 'planning', 'failure', 'successful', 'expired', 'available', 'completed'] | Literal['main', 'attack', 'armoryDeposit', 'armoryAction', 'territoryWar', 'rankedWar', 'territoryGain', 'chain', 'crime', 'membership', 'depositFunds', 'giveFunds'] | models.FactionNewsCategory | Literal['all', 'ongoing'] | models.FactionRankedWarsCategoryEnum | Literal['weapons', 'armor', 'temporary', 'medical', 'consumables', 'drugs', 'boosters', 'utilities', 'loot'] | models.FactionArmoryCategoryEnum | Literal['mostwanted', 'money', 'stats', 'references', 'friendorfoe', 'companyfinancials', 'truelevel', 'stockanalysis', 'anonymousbounties', 'investment'] | models.ReportTypeEnum | Literal['ranked', 'territory', 'raid', 'chain', 'chainOngoing', 'db'] | models.FactionWarfareTypeEnum | Literal['finished', 'ongoing'] | models.FactionTerritoryWarsCategoryEnum | None = Field(default=None)
     stat: Literal['medicalitemsused', 'criminaloffences', 'organisedcrimerespect', 'organisedcrimemoney', 'organisedcrimesuccess', 'organisedcrimefail', 'attackswon', 'attackslost', 'attackschain', 'attacksleave', 'attacksmug', 'attackshosp', 'bestchain', 'busts', 'revives', 'jails', 'hosps', 'medicalitemrecovery', 'medicalcooldownused', 'gymtrains', 'gymstrength', 'gymspeed', 'gymenergy', 'gymdefense', 'gymdexterity', 'candyused', 'alcoholused', 'energydrinkused', 'drugsused', 'drugoverdoses', 'rehabs', 'caymaninterest', 'traveltimes', 'traveltime', 'hunting', 'attacksdamagehits', 'attacksdamage', 'hosptimegiven', 'hosptimereceived', 'attacksdamaging', 'attacksrunaway', 'highestterritories', 'territoryrespect', 'membersamount'] | models.FactionStatEnum | None = Field(default=None)
+    sortby: Literal['created_at', 'executed_at', 'ready_at', 'expired_at'] | None = Field(default=None)
     filters: Literal['created_at', 'executed_at', 'ready_at', 'expired_at', 'incoming', 'outgoing'] | None = Field(default=None)
     striptags: Literal['true', 'false'] | None = Field(default=None)
     sort: Literal['DESC', 'ASC'] | None = Field(default=None)
@@ -4587,6 +4606,7 @@ get_faction_generic: Operation[GetFactionGenericParams, models.GetFactionGeneric
         Parameter('to', 'query', False, (), None, True),
         Parameter('cat', 'query', False, (), None, True),
         Parameter('stat', 'query', False, ('medicalitemsused', 'criminaloffences', 'organisedcrimerespect', 'organisedcrimemoney', 'organisedcrimesuccess', 'organisedcrimefail', 'attackswon', 'attackslost', 'attackschain', 'attacksleave', 'attacksmug', 'attackshosp', 'bestchain', 'busts', 'revives', 'jails', 'hosps', 'medicalitemrecovery', 'medicalcooldownused', 'gymtrains', 'gymstrength', 'gymspeed', 'gymenergy', 'gymdefense', 'gymdexterity', 'candyused', 'alcoholused', 'energydrinkused', 'drugsused', 'drugoverdoses', 'rehabs', 'caymaninterest', 'traveltimes', 'traveltime', 'hunting', 'attacksdamagehits', 'attacksdamage', 'hosptimegiven', 'hosptimereceived', 'attacksdamaging', 'attacksrunaway', 'highestterritories', 'territoryrespect', 'membersamount'), None, True),
+        Parameter('sortby', 'query', False, ('created_at', 'executed_at', 'ready_at', 'expired_at'), None, True),
         Parameter('filters', 'query', False, ('created_at', 'executed_at', 'ready_at', 'expired_at', 'incoming', 'outgoing'), None, True),
         Parameter('striptags', 'query', False, ('true', 'false'), None, True),
         Parameter('sort', 'query', False, ('DESC', 'ASC'), None, True),
@@ -5075,6 +5095,45 @@ get_forum_thread_posts: Operation[GetForumThreadPostsParams, models.ForumPostsRe
     media_type='application/json',
     item_field=('posts',),
     item_type=models.ForumPost,
+)
+
+
+class SearchForumPostsParams(RequestParams):
+    name: str | None = Field(default=None)
+    target: Annotated[int, Field(ge=1)] | None = Field(default=None)
+    filters: Literal['all', 'titles', 'original_posts', 'replies', 'polls'] | None = Field(default=None)
+    cat: models.ForumId | None = Field(default=None)
+    striptags: Literal['true', 'false'] | None = Field(default=None)
+    cursor: str | None = Field(default=None)
+    timestamp: int | str | None = Field(default=None)
+    comment: str | None = Field(default=None)
+
+
+search_forum_posts: Operation[SearchForumPostsParams, models.ForumSearchResponse] = Operation(
+    id='searchForumPosts',
+    path='/forum/search',
+    params=SearchForumPostsParams,
+    response=models.ForumSearchResponse,
+    parameters=(
+        Parameter('name', 'query', False, (), None, True),
+        Parameter('target', 'query', False, (), None, True),
+        Parameter('filters', 'query', False, ('all', 'titles', 'original_posts', 'replies', 'polls'), None, True),
+        Parameter('cat', 'query', False, (), None, True),
+        Parameter('striptags', 'query', False, ('true', 'false'), None, True),
+        Parameter('cursor', 'query', False, (), None, True),
+        Parameter('timestamp', 'query', False, (), None, True),
+        Parameter('comment', 'query', False, (), None, True),
+    ),
+    access='public',
+    cache_ttl=None,
+    paginated=True,
+    summary='Search forum posts',
+    stability='Unstable',
+    deprecated=False,
+    generic=False,
+    media_type='application/json',
+    item_field=('search',),
+    item_type=models.ForumSearchPost,
 )
 
 
@@ -7798,6 +7857,7 @@ OPERATIONS: dict[str, Operation[RequestParams, object]] = {
     'getCompanyGeneric': get_company_generic,
     'getForumCategories': get_forum_categories,
     'getForumThreadPosts': get_forum_thread_posts,
+    'searchForumPosts': search_forum_posts,
     'getForumThread': get_forum_thread,
     'getForumAllThreads': get_forum_all_threads,
     'getForumThreads': get_forum_threads,

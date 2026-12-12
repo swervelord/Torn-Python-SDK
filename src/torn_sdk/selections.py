@@ -192,7 +192,7 @@ class FactionSelections:
         legacy_response=None,
         access='limited',
         endpoints=(
-            Endpoint('getMyFactionAttacks', '/faction/attacks', ('comment', 'filters', 'from', 'limit', 'sort', 'timestamp', 'to'), (), 'AttacksResponse'),
+            Endpoint('getMyFactionAttacks', '/faction/attacks', ('comment', 'filters', 'from', 'limit', 'sort', 'sortby', 'timestamp', 'to'), (), 'AttacksResponse'),
         ),
         generic=True,
         standalone=False,
@@ -206,7 +206,7 @@ class FactionSelections:
         legacy_response=None,
         access='limited',
         endpoints=(
-            Endpoint('getMyFactionAttacksSimplified', '/faction/attacksfull', ('comment', 'filters', 'from', 'limit', 'sort', 'timestamp', 'to'), (), 'AttacksFullResponse'),
+            Endpoint('getMyFactionAttacksSimplified', '/faction/attacksfull', ('comment', 'filters', 'from', 'limit', 'sort', 'sortby', 'timestamp', 'to'), (), 'AttacksFullResponse'),
         ),
         generic=True,
         standalone=False,
@@ -375,7 +375,7 @@ class FactionSelections:
         legacy_response=None,
         access='minimal',
         endpoints=(
-            Endpoint('getMyFactionOrganizedCrimes', '/faction/crimes', ('cat', 'comment', 'filters', 'from', 'limit', 'offset', 'sort', 'timestamp', 'to'), (), 'FactionCrimesResponse'),
+            Endpoint('getMyFactionOrganizedCrimes', '/faction/crimes', ('cat', 'comment', 'filters', 'from', 'limit', 'offset', 'sort', 'sortby', 'timestamp', 'to'), (), 'FactionCrimesResponse'),
         ),
         generic=True,
         standalone=False,
@@ -629,7 +629,7 @@ class FactionSelections:
         legacy_response=None,
         access='minimal',
         endpoints=(
-            Endpoint('getMyFactionRevives', '/faction/revives', ('comment', 'filters', 'from', 'limit', 'sort', 'striptags', 'timestamp', 'to'), (), 'RevivesResponse'),
+            Endpoint('getMyFactionRevives', '/faction/revives', ('comment', 'filters', 'from', 'limit', 'sort', 'sortby', 'striptags', 'timestamp', 'to'), (), 'RevivesResponse'),
         ),
         generic=True,
         standalone=False,
@@ -643,7 +643,7 @@ class FactionSelections:
         legacy_response=None,
         access='minimal',
         endpoints=(
-            Endpoint('getMyFactionRevivesSimplified', '/faction/revivesFull', ('comment', 'filters', 'from', 'limit', 'sort', 'striptags', 'timestamp', 'to'), (), 'RevivesFullResponse'),
+            Endpoint('getMyFactionRevivesSimplified', '/faction/revivesFull', ('comment', 'filters', 'from', 'limit', 'sort', 'sortby', 'striptags', 'timestamp', 'to'), (), 'RevivesFullResponse'),
         ),
         generic=True,
         standalone=False,
@@ -1065,6 +1065,20 @@ class ForumSelections:
         ),
         generic=True,
         standalone=False,
+        legacy=False,
+        csv=False,
+    )
+
+    search: Selection[models.ForumSearchResponse] = Selection(
+        resource='forum', name='search',
+        response=models.ForumSearchResponse,
+        legacy_response=None,
+        access='public',
+        endpoints=(
+            Endpoint('searchForumPosts', '/forum/search', ('cat', 'comment', 'cursor', 'filters', 'name', 'striptags', 'target', 'timestamp'), (), 'ForumSearchResponse'),
+        ),
+        generic=False,
+        standalone=True,
         legacy=False,
         csv=False,
     )
@@ -2250,7 +2264,7 @@ class UserSelections:
         legacy_response=None,
         access='limited',
         endpoints=(
-            Endpoint('getMyAttacks', '/user/attacks', ('comment', 'filters', 'from', 'limit', 'sort', 'timestamp', 'to'), (), 'AttacksResponse'),
+            Endpoint('getMyAttacks', '/user/attacks', ('comment', 'filters', 'from', 'limit', 'sort', 'sortby', 'timestamp', 'to'), (), 'AttacksResponse'),
         ),
         generic=True,
         standalone=False,
@@ -2264,7 +2278,7 @@ class UserSelections:
         legacy_response=None,
         access='limited',
         endpoints=(
-            Endpoint('getMyAttacksSimplified', '/user/attacksfull', ('comment', 'filters', 'from', 'limit', 'sort', 'timestamp', 'to'), (), 'AttacksFullResponse'),
+            Endpoint('getMyAttacksSimplified', '/user/attacksfull', ('comment', 'filters', 'from', 'limit', 'sort', 'sortby', 'timestamp', 'to'), (), 'AttacksFullResponse'),
         ),
         generic=True,
         standalone=False,
@@ -3107,7 +3121,7 @@ class UserSelections:
         legacy_response=None,
         access='minimal',
         endpoints=(
-            Endpoint('getMyRevives', '/user/revives', ('comment', 'filters', 'from', 'limit', 'sort', 'striptags', 'timestamp', 'to'), (), 'RevivesResponse'),
+            Endpoint('getMyRevives', '/user/revives', ('comment', 'filters', 'from', 'limit', 'sort', 'sortby', 'striptags', 'timestamp', 'to'), (), 'RevivesResponse'),
         ),
         generic=True,
         standalone=False,
@@ -3121,7 +3135,7 @@ class UserSelections:
         legacy_response=None,
         access='minimal',
         endpoints=(
-            Endpoint('getMyRevivesSimplified', '/user/revivesFull', ('comment', 'filters', 'from', 'limit', 'sort', 'striptags', 'timestamp', 'to'), (), 'RevivesFullResponse'),
+            Endpoint('getMyRevivesSimplified', '/user/revivesFull', ('comment', 'filters', 'from', 'limit', 'sort', 'sortby', 'striptags', 'timestamp', 'to'), (), 'RevivesFullResponse'),
         ),
         generic=True,
         standalone=False,
@@ -3380,6 +3394,7 @@ SELECTIONS: dict[tuple[str, str], Selection[object]] = {
     ('forum', 'categories'): forum.categories,
     ('forum', 'lookup'): forum.lookup,
     ('forum', 'posts'): forum.posts,
+    ('forum', 'search'): forum.search,
     ('forum', 'thread'): forum.thread,
     ('forum', 'threads'): forum.threads,
     ('forum', 'timestamp'): forum.timestamp,

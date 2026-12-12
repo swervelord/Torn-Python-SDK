@@ -199,11 +199,12 @@ class Models:
         accessors = []
         used: set[str] = set()
         field_types: dict[str, str] = {}
+        inline_overrides: dict[str, Schema] = schema.get("x-sdk-overrides", {})
         for key, field_schema in properties.items():
-            override = self.overrides.get((name, key), {})
+            override = self.overrides.get((name, key)) or inline_overrides.get(key, {})
             change = override.get("change")
             if override:
-                self.applied.add((name, key))
+                self.applied.add((override["schema"], key) if key in inline_overrides else (name, key))
             wire_key = override["wire_name"] if change == "wire_name" else key
             if change == "type":
                 field_schema = override["schema_override"]
@@ -1091,9 +1092,23 @@ def generate() -> dict[Path, str]:
     routing_overrides = read("routing-overrides.json")
     v1 = read("v1-catalog.json")
     schemas = model_spec["components"]["schemas"]
+    # `within`: the property lives on an inline object at a dot-separated property path (arrays descend into items).
+    for key, entry in list(overrides.items()):
+        if "within" not in entry:
+            continue
+        node = schemas[entry["schema"]]
+        for step in entry["within"].split("."):
+            node = node["properties"][step]
+            if node.get("type") == "array":
+                node = node["items"]
+            if "$ref" in node:
+                raise ValueError(f"Spec override within path is not inline: {entry['schema']}.{entry['within']}")
+        node.setdefault("x-sdk-overrides", {})[entry["property"]] = entry
+        del overrides[key]
     models = Models(schemas, overrides)
     models.populate()
-    if stale := sorted(set(overrides) - models.applied):
+    expected_overrides = {(entry["schema"], entry["property"]) for entry in read("shared/spec-overrides.json")["overrides"]}
+    if stale := sorted(expected_overrides - models.applied):
         raise ValueError(f"Spec overrides match no generated property: {stale}")
     compat = Compatibility(read("compatibility-models.json"), {})
     compat.populate()

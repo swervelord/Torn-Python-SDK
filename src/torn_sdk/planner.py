@@ -541,10 +541,10 @@ def _response_type(call: PlannedCall, name: str) -> object:
 def _model_roots(response: object) -> frozenset[str]:
     if isinstance(response, type) and issubclass(response, BaseModel):
         aliases = set()
-        for name, field in response.model_fields.items():
-            aliases.add(field.alias or name)
-            if isinstance(field.validation_alias, AliasChoices):
-                aliases.update(alias for alias in field.validation_alias.choices if isinstance(alias, str))
+        for name, info in response.model_fields.items():
+            aliases.add(info.alias or name)
+            if isinstance(info.validation_alias, AliasChoices):
+                aliases.update(alias for alias in info.validation_alias.choices if isinstance(alias, str))
         return frozenset(aliases)
     roots: set[str] = set()
     for option in get_args(response):

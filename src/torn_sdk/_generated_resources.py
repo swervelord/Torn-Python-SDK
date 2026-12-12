@@ -633,6 +633,7 @@ class Faction(Resource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -649,6 +650,8 @@ class Faction(Resource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -670,6 +673,7 @@ class Faction(Resource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -685,6 +689,8 @@ class Faction(Resource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -706,6 +712,7 @@ class Faction(Resource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -722,6 +729,8 @@ class Faction(Resource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -743,6 +752,7 @@ class Faction(Resource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -758,6 +768,8 @@ class Faction(Resource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -1252,6 +1264,7 @@ class Faction(Resource):
         self,
         *,
         cat: Literal['all', 'recruiting', 'planning', 'failure', 'successful', 'expired', 'available', 'completed'] | None = None,
+        sortby: Literal['created_at', 'executed_at', 'ready_at', 'expired_at'] | None = None,
         filters: Literal['created_at', 'executed_at', 'ready_at', 'expired_at'] | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -1270,6 +1283,8 @@ class Faction(Resource):
         extra_filters: dict[str, QueryValue] = {}
         if cat is not None:
             extra_filters['cat'] = cat
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if filters is not None:
             extra_filters['filters'] = filters
         if limit is not None:
@@ -1295,6 +1310,7 @@ class Faction(Resource):
         self,
         *,
         cat: Literal['all', 'recruiting', 'planning', 'failure', 'successful', 'expired', 'available', 'completed'] | None = None,
+        sortby: Literal['created_at', 'executed_at', 'ready_at', 'expired_at'] | None = None,
         filters: Literal['created_at', 'executed_at', 'ready_at', 'expired_at'] | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -1312,6 +1328,8 @@ class Faction(Resource):
         extra_filters: dict[str, QueryValue] = {}
         if cat is not None:
             extra_filters['cat'] = cat
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if filters is not None:
             extra_filters['filters'] = filters
         if limit is not None:
@@ -2196,6 +2214,7 @@ class Faction(Resource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -2213,6 +2232,8 @@ class Faction(Resource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -2236,6 +2257,7 @@ class Faction(Resource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -2252,6 +2274,8 @@ class Faction(Resource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -2275,6 +2299,7 @@ class Faction(Resource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -2292,6 +2317,8 @@ class Faction(Resource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -2315,6 +2342,7 @@ class Faction(Resource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -2331,6 +2359,8 @@ class Faction(Resource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -3473,6 +3503,83 @@ class Forum(Resource):
             extra_filters['comment'] = comment
         return cast('dict[str, JsonValue]', self._raw_selected(
             selections.forum.posts, query=merge_filters(query, extra_filters),
+            path_args=path_args, version=version, options=options,
+        ))
+
+    def search(
+        self,
+        *,
+        name: str | None = None,
+        target: int | None = None,
+        filters: Literal['all', 'titles', 'original_posts', 'replies', 'polls'] | None = None,
+        cat: models.ForumId | None = None,
+        striptags: Literal['true', 'false'] | None = None,
+        cursor: str | None = None,
+        timestamp: int | str | None = None,
+        comment: str | None = None,
+        query: Query | None = None,
+        path_args: Mapping[str, TargetValue] | None = None,
+        version: Version = "auto",
+        options: RequestOptions | None = None,
+        strict: bool | None = None,
+    ) -> models.ForumSearchResponse:
+        extra_filters: dict[str, QueryValue] = {}
+        if name is not None:
+            extra_filters['name'] = name
+        if target is not None:
+            extra_filters['target'] = target
+        if filters is not None:
+            extra_filters['filters'] = filters
+        if cat is not None:
+            extra_filters['cat'] = cat
+        if striptags is not None:
+            extra_filters['striptags'] = striptags
+        if cursor is not None:
+            extra_filters['cursor'] = cursor
+        if timestamp is not None:
+            extra_filters['timestamp'] = timestamp
+        if comment is not None:
+            extra_filters['comment'] = comment
+        return self.select(
+            selections.forum.search, query=merge_filters(query, extra_filters),
+            path_args=path_args, version=version, options=options, strict=strict,
+        )
+
+    def search_raw(
+        self,
+        *,
+        name: str | None = None,
+        target: int | None = None,
+        filters: Literal['all', 'titles', 'original_posts', 'replies', 'polls'] | None = None,
+        cat: models.ForumId | None = None,
+        striptags: Literal['true', 'false'] | None = None,
+        cursor: str | None = None,
+        timestamp: int | str | None = None,
+        comment: str | None = None,
+        query: Query | None = None,
+        path_args: Mapping[str, TargetValue] | None = None,
+        version: Version = "auto",
+        options: RequestOptions | None = None,
+    ) -> dict[str, JsonValue]:
+        extra_filters: dict[str, QueryValue] = {}
+        if name is not None:
+            extra_filters['name'] = name
+        if target is not None:
+            extra_filters['target'] = target
+        if filters is not None:
+            extra_filters['filters'] = filters
+        if cat is not None:
+            extra_filters['cat'] = cat
+        if striptags is not None:
+            extra_filters['striptags'] = striptags
+        if cursor is not None:
+            extra_filters['cursor'] = cursor
+        if timestamp is not None:
+            extra_filters['timestamp'] = timestamp
+        if comment is not None:
+            extra_filters['comment'] = comment
+        return cast('dict[str, JsonValue]', self._raw_selected(
+            selections.forum.search, query=merge_filters(query, extra_filters),
             path_args=path_args, version=version, options=options,
         ))
 
@@ -6888,6 +6995,7 @@ class User(Resource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -6904,6 +7012,8 @@ class User(Resource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -6925,6 +7035,7 @@ class User(Resource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -6940,6 +7051,8 @@ class User(Resource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -6961,6 +7074,7 @@ class User(Resource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -6977,6 +7091,8 @@ class User(Resource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -6998,6 +7114,7 @@ class User(Resource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -7013,6 +7130,8 @@ class User(Resource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -9924,6 +10043,7 @@ class User(Resource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -9941,6 +10061,8 @@ class User(Resource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -9964,6 +10086,7 @@ class User(Resource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -9980,6 +10103,8 @@ class User(Resource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -10003,6 +10128,7 @@ class User(Resource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -10020,6 +10146,8 @@ class User(Resource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -10043,6 +10171,7 @@ class User(Resource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -10059,6 +10188,8 @@ class User(Resource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -11423,6 +11554,7 @@ class AsyncFaction(AsyncResource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -11439,6 +11571,8 @@ class AsyncFaction(AsyncResource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -11460,6 +11594,7 @@ class AsyncFaction(AsyncResource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -11475,6 +11610,8 @@ class AsyncFaction(AsyncResource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -11496,6 +11633,7 @@ class AsyncFaction(AsyncResource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -11512,6 +11650,8 @@ class AsyncFaction(AsyncResource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -11533,6 +11673,7 @@ class AsyncFaction(AsyncResource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -11548,6 +11689,8 @@ class AsyncFaction(AsyncResource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -12042,6 +12185,7 @@ class AsyncFaction(AsyncResource):
         self,
         *,
         cat: Literal['all', 'recruiting', 'planning', 'failure', 'successful', 'expired', 'available', 'completed'] | None = None,
+        sortby: Literal['created_at', 'executed_at', 'ready_at', 'expired_at'] | None = None,
         filters: Literal['created_at', 'executed_at', 'ready_at', 'expired_at'] | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -12060,6 +12204,8 @@ class AsyncFaction(AsyncResource):
         extra_filters: dict[str, QueryValue] = {}
         if cat is not None:
             extra_filters['cat'] = cat
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if filters is not None:
             extra_filters['filters'] = filters
         if limit is not None:
@@ -12085,6 +12231,7 @@ class AsyncFaction(AsyncResource):
         self,
         *,
         cat: Literal['all', 'recruiting', 'planning', 'failure', 'successful', 'expired', 'available', 'completed'] | None = None,
+        sortby: Literal['created_at', 'executed_at', 'ready_at', 'expired_at'] | None = None,
         filters: Literal['created_at', 'executed_at', 'ready_at', 'expired_at'] | None = None,
         limit: int | None = None,
         offset: int | None = None,
@@ -12102,6 +12249,8 @@ class AsyncFaction(AsyncResource):
         extra_filters: dict[str, QueryValue] = {}
         if cat is not None:
             extra_filters['cat'] = cat
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if filters is not None:
             extra_filters['filters'] = filters
         if limit is not None:
@@ -12986,6 +13135,7 @@ class AsyncFaction(AsyncResource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -13003,6 +13153,8 @@ class AsyncFaction(AsyncResource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -13026,6 +13178,7 @@ class AsyncFaction(AsyncResource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -13042,6 +13195,8 @@ class AsyncFaction(AsyncResource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -13065,6 +13220,7 @@ class AsyncFaction(AsyncResource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -13082,6 +13238,8 @@ class AsyncFaction(AsyncResource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -13105,6 +13263,7 @@ class AsyncFaction(AsyncResource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -13121,6 +13280,8 @@ class AsyncFaction(AsyncResource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -14263,6 +14424,83 @@ class AsyncForum(AsyncResource):
             extra_filters['comment'] = comment
         return cast('dict[str, JsonValue]', await self._raw_selected(
             selections.forum.posts, query=merge_filters(query, extra_filters),
+            path_args=path_args, version=version, options=options,
+        ))
+
+    async def search(
+        self,
+        *,
+        name: str | None = None,
+        target: int | None = None,
+        filters: Literal['all', 'titles', 'original_posts', 'replies', 'polls'] | None = None,
+        cat: models.ForumId | None = None,
+        striptags: Literal['true', 'false'] | None = None,
+        cursor: str | None = None,
+        timestamp: int | str | None = None,
+        comment: str | None = None,
+        query: Query | None = None,
+        path_args: Mapping[str, TargetValue] | None = None,
+        version: Version = "auto",
+        options: RequestOptions | None = None,
+        strict: bool | None = None,
+    ) -> models.ForumSearchResponse:
+        extra_filters: dict[str, QueryValue] = {}
+        if name is not None:
+            extra_filters['name'] = name
+        if target is not None:
+            extra_filters['target'] = target
+        if filters is not None:
+            extra_filters['filters'] = filters
+        if cat is not None:
+            extra_filters['cat'] = cat
+        if striptags is not None:
+            extra_filters['striptags'] = striptags
+        if cursor is not None:
+            extra_filters['cursor'] = cursor
+        if timestamp is not None:
+            extra_filters['timestamp'] = timestamp
+        if comment is not None:
+            extra_filters['comment'] = comment
+        return await self.select(
+            selections.forum.search, query=merge_filters(query, extra_filters),
+            path_args=path_args, version=version, options=options, strict=strict,
+        )
+
+    async def search_raw(
+        self,
+        *,
+        name: str | None = None,
+        target: int | None = None,
+        filters: Literal['all', 'titles', 'original_posts', 'replies', 'polls'] | None = None,
+        cat: models.ForumId | None = None,
+        striptags: Literal['true', 'false'] | None = None,
+        cursor: str | None = None,
+        timestamp: int | str | None = None,
+        comment: str | None = None,
+        query: Query | None = None,
+        path_args: Mapping[str, TargetValue] | None = None,
+        version: Version = "auto",
+        options: RequestOptions | None = None,
+    ) -> dict[str, JsonValue]:
+        extra_filters: dict[str, QueryValue] = {}
+        if name is not None:
+            extra_filters['name'] = name
+        if target is not None:
+            extra_filters['target'] = target
+        if filters is not None:
+            extra_filters['filters'] = filters
+        if cat is not None:
+            extra_filters['cat'] = cat
+        if striptags is not None:
+            extra_filters['striptags'] = striptags
+        if cursor is not None:
+            extra_filters['cursor'] = cursor
+        if timestamp is not None:
+            extra_filters['timestamp'] = timestamp
+        if comment is not None:
+            extra_filters['comment'] = comment
+        return cast('dict[str, JsonValue]', await self._raw_selected(
+            selections.forum.search, query=merge_filters(query, extra_filters),
             path_args=path_args, version=version, options=options,
         ))
 
@@ -17678,6 +17916,7 @@ class AsyncUser(AsyncResource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -17694,6 +17933,8 @@ class AsyncUser(AsyncResource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -17715,6 +17956,7 @@ class AsyncUser(AsyncResource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -17730,6 +17972,8 @@ class AsyncUser(AsyncResource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -17751,6 +17995,7 @@ class AsyncUser(AsyncResource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -17767,6 +18012,8 @@ class AsyncUser(AsyncResource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -17788,6 +18035,7 @@ class AsyncUser(AsyncResource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -17803,6 +18051,8 @@ class AsyncUser(AsyncResource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -20714,6 +20964,7 @@ class AsyncUser(AsyncResource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -20731,6 +20982,8 @@ class AsyncUser(AsyncResource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -20754,6 +21007,7 @@ class AsyncUser(AsyncResource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -20770,6 +21024,8 @@ class AsyncUser(AsyncResource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -20793,6 +21049,7 @@ class AsyncUser(AsyncResource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -20810,6 +21067,8 @@ class AsyncUser(AsyncResource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:
@@ -20833,6 +21092,7 @@ class AsyncUser(AsyncResource):
         self,
         *,
         filters: Sequence[Literal['incoming', 'outgoing', 'idFilter'] | models.ApiFiltersAttacksRevivesEnum] | None = None,
+        sortby: Literal['timestamp', 'id'] | None = None,
         limit: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         to: int | None = None,
@@ -20849,6 +21109,8 @@ class AsyncUser(AsyncResource):
         extra_filters: dict[str, QueryValue] = {}
         if filters is not None:
             extra_filters['filters'] = filters
+        if sortby is not None:
+            extra_filters['sortby'] = sortby
         if limit is not None:
             extra_filters['limit'] = limit
         if sort is not None:

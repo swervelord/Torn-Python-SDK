@@ -360,6 +360,7 @@ class Executor:
                         self.redact(str(message), options, prepared.request, key),
                         key_hint=trace.key_hint,
                         operation=trace.operation,
+                        status=wire.status,
                     )
         if wire.status < 200 or wire.status >= 300:
             return HttpError(wire.status, retry_after=self._retry_after(wire.retry_after))

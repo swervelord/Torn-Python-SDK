@@ -36,11 +36,15 @@ class ApiError(TornError):
         *,
         key_hint: str = "",
         operation: str = "",
+        status: int | None = None,
     ) -> None:
         self._code = TornErrorCode(code)
         self.message = message
         self.key_hint = key_hint
         self.operation = operation
+        # The HTTP status the envelope arrived with: 200 by default, the real status with
+        # ``RuntimeConfig(http_status_codes=True)``. None when the error was built without a response.
+        self.status = status
         super().__init__(f"Torn API error {int(self._code)}: {message}")
 
     @property

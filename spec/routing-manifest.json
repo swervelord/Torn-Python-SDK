@@ -303,6 +303,7 @@
             "key",
             "limit",
             "sort",
+            "sortby",
             "timestamp",
             "to"
           ],
@@ -329,6 +330,7 @@
             "key",
             "limit",
             "sort",
+            "sortby",
             "timestamp",
             "to"
           ],
@@ -617,6 +619,7 @@
             "limit",
             "offset",
             "sort",
+            "sortby",
             "timestamp",
             "to"
           ],
@@ -1067,6 +1070,7 @@
             "key",
             "limit",
             "sort",
+            "sortby",
             "striptags",
             "timestamp",
             "to"
@@ -1094,6 +1098,7 @@
             "key",
             "limit",
             "sort",
+            "sortby",
             "striptags",
             "timestamp",
             "to"
@@ -1589,6 +1594,33 @@
             "threadId"
           ],
           "schema": "ForumPostsResponse"
+        }
+      ]
+    },
+    {
+      "resource": "forum",
+      "name": "search",
+      "generic": false,
+      "standalone": true,
+      "legacy": false,
+      "csv": false,
+      "endpoints": [
+        {
+          "id": "searchForumPosts",
+          "path": "/forum/search",
+          "parameters": [
+            "cat",
+            "comment",
+            "cursor",
+            "filters",
+            "key",
+            "name",
+            "striptags",
+            "target",
+            "timestamp"
+          ],
+          "required": null,
+          "schema": "ForumSearchResponse"
         }
       ]
     },
@@ -3310,6 +3342,7 @@
             "key",
             "limit",
             "sort",
+            "sortby",
             "timestamp",
             "to"
           ],
@@ -3336,6 +3369,7 @@
             "key",
             "limit",
             "sort",
+            "sortby",
             "timestamp",
             "to"
           ],
@@ -4889,6 +4923,7 @@
             "key",
             "limit",
             "sort",
+            "sortby",
             "striptags",
             "timestamp",
             "to"
@@ -4916,6 +4951,7 @@
             "key",
             "limit",
             "sort",
+            "sortby",
             "striptags",
             "timestamp",
             "to"
@@ -5191,9 +5227,9 @@
     }
   ],
   "derivation": "Selection enums plus exact endpoint path tails; generic support requires response schema membership in generic anyOf. Standalone from endpoint description. CSV from content type. Legacy only for enum selections without exact v2 endpoint.",
-  "raw_helpers": 211,
+  "raw_helpers": 212,
   "source": "https://www.torn.com/swagger/openapi.json",
-  "typed_helpers": 216,
+  "typed_helpers": 217,
   "v1_catalog": [
     {
       "resource": "company",
@@ -6117,5 +6153,5 @@
     }
   ],
   "v1_evidence": "Maintained SDK compatibility selection inventory. Current official schema descriptions corroborate legacy-only names and fallback notes; current v2 path/enum membership corroborates migrated names. A complete authenticated v1 specification is unavailable, so catalog membership is a compatibility routing promise, not authoritative validation of every v1 payload schema. Resources without explicit entries never receive automatic v1 fallback.",
-  "version": "6.22.0"
+  "version": "6.24.1"
 }

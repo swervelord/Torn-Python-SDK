@@ -2956,6 +2956,41 @@ class ExactCalls(ABC):
     ) -> Iterator[models.ForumPost]:
         return cast('Iterator[models.ForumPost]', self.exact_items(operations.get_forum_thread_posts, params, query=query, options=options, strict=strict, backwards=backwards, max_pages=max_pages, limit=limit))
 
+    def search_forum_posts(
+        self,
+        params: operations.SearchForumPostsParams | None = None,
+        *,
+        query: Query | None = None,
+        options: RequestOptions | None = None,
+        strict: bool | None = None,
+    ) -> models.ForumSearchResponse:
+        return self.exact(operations.search_forum_posts, params, query=query, options=options, strict=strict)
+
+    def search_forum_posts_pages(
+        self,
+        params: operations.SearchForumPostsParams | None = None,
+        *,
+        query: Query | None = None,
+        options: RequestOptions | None = None,
+        strict: bool | None = None,
+        backwards: bool = False,
+        max_pages: int | None = None,
+    ) -> Iterator[models.ForumSearchResponse]:
+        return self.exact_pages(operations.search_forum_posts, params, query=query, options=options, strict=strict, backwards=backwards, max_pages=max_pages)
+
+    def search_forum_posts_items(
+        self,
+        params: operations.SearchForumPostsParams | None = None,
+        *,
+        query: Query | None = None,
+        options: RequestOptions | None = None,
+        strict: bool | None = None,
+        backwards: bool = False,
+        max_pages: int | None = None,
+        limit: int | None = None,
+    ) -> Iterator[models.ForumSearchPost]:
+        return cast('Iterator[models.ForumSearchPost]', self.exact_items(operations.search_forum_posts, params, query=query, options=options, strict=strict, backwards=backwards, max_pages=max_pages, limit=limit))
+
     def get_forum_thread(
         self,
         params: operations.GetForumThreadParams,
@@ -7193,6 +7228,41 @@ class AsyncExactCalls(ABC):
         limit: int | None = None,
     ) -> AsyncIterator[models.ForumPost]:
         return cast('AsyncIterator[models.ForumPost]', self.exact_items(operations.get_forum_thread_posts, params, query=query, options=options, strict=strict, backwards=backwards, max_pages=max_pages, limit=limit))
+
+    async def search_forum_posts(
+        self,
+        params: operations.SearchForumPostsParams | None = None,
+        *,
+        query: Query | None = None,
+        options: RequestOptions | None = None,
+        strict: bool | None = None,
+    ) -> models.ForumSearchResponse:
+        return await self.exact(operations.search_forum_posts, params, query=query, options=options, strict=strict)
+
+    def search_forum_posts_pages(
+        self,
+        params: operations.SearchForumPostsParams | None = None,
+        *,
+        query: Query | None = None,
+        options: RequestOptions | None = None,
+        strict: bool | None = None,
+        backwards: bool = False,
+        max_pages: int | None = None,
+    ) -> AsyncIterator[models.ForumSearchResponse]:
+        return self.exact_pages(operations.search_forum_posts, params, query=query, options=options, strict=strict, backwards=backwards, max_pages=max_pages)
+
+    def search_forum_posts_items(
+        self,
+        params: operations.SearchForumPostsParams | None = None,
+        *,
+        query: Query | None = None,
+        options: RequestOptions | None = None,
+        strict: bool | None = None,
+        backwards: bool = False,
+        max_pages: int | None = None,
+        limit: int | None = None,
+    ) -> AsyncIterator[models.ForumSearchPost]:
+        return cast('AsyncIterator[models.ForumSearchPost]', self.exact_items(operations.search_forum_posts, params, query=query, options=options, strict=strict, backwards=backwards, max_pages=max_pages, limit=limit))
 
     async def get_forum_thread(
         self,

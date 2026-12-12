@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 — 2026-12-12
+
+- Supports Torn API v2 6.24.1 (250 operations, 786 schemas).
+- `forum().search()` / `search_raw()`, `search_forum_posts()` and its pagers for `GET /v2/forum/search` (public key). The selection is standalone, so batches send it as its own request. Up to 20 posts per page; Torn allows 20 searches per player per minute (code 5). Pagers follow Torn's links, including `cursor`, `filters` and `stripTags`.
+- `sortby` on faction crimes (`created_at`, `executed_at`, `ready_at`, `expired_at`) and on user and faction `attacks`, `attacksfull`, `revives` and `revivesFull` (`timestamp` or `id`; with `id`, `from`/`to` are IDs). Crime `filters=<field>` and attack/revive `filters=idFilter` still work but are deprecated; the current spec removes them on July 1, 2027 (Torn's December 8 post said June 1).
+- `RuntimeConfig(http_status_codes=True)` and `TORN_HTTP_STATUS_CODES` opt in to `X-Http-Status-Codes: true` on v2 (off by default). `ApiError.status` now carries the HTTP status the error envelope arrived with.
+- Key-log rows gain `is_cached` and `parameters`; organized-crime reward items gain `uids`. They are optional in tolerant decoding so payloads stored earlier still decode; strict mode reports them as missing.
+- `torn/stats` communication accepts the January 1, 2027 shape without `mails_friends`, `mails_coworkers` and `mails_spouses` in tolerant mode.
+- Compatibility note: those three `torn/stats` fields are now typed `int | None`, so type-checked code that reads them must handle `None`. Torn removes them on January 1, 2027.
+
 ## 1.0.0 — 2026-12-05
 
 First stable release of the Python SDK for the official Torn API.

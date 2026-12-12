@@ -158,6 +158,15 @@ def _validation(value: str) -> str:
     return mode
 
 
+def _flag(value: str) -> bool:
+    lowered = value.strip().lower()
+    if lowered in ("1", "true", "yes", "on"):
+        return True
+    if lowered in ("0", "false", "no", "off"):
+        return False
+    raise ValueError(value)
+
+
 _ENV_TUNING: tuple[tuple[tuple[str, ...], str, Callable[[str], object]], ...] = (
     (("TORN_MAX_ATTEMPTS", "TORN_ATTEMPTS"), "max_attempts", int),
     (("TORN_MAX_IN_FLIGHT", "TORN_CONCURRENCY"), "max_concurrency", int),
@@ -168,6 +177,7 @@ _ENV_TUNING: tuple[tuple[tuple[str, ...], str, Callable[[str], object]], ...] = 
     (("TORN_CACHE_TTL_SECS",), "cache_ttl", float),
     (("TORN_USER_AGENT",), "user_agent", str),
     (("TORN_VALIDATION",), "validation", _validation),
+    (("TORN_HTTP_STATUS_CODES",), "http_status_codes", _flag),
 )
 
 
@@ -371,10 +381,13 @@ class _RuntimeBase:
         return replace(opts, api_key=query_key) if query_key is not None else opts
 
     def _headers(self, send: Send) -> dict[str, str]:
-        return {
+        headers = {
             "Authorization": f"ApiKey {send.key._reveal()}",
             "User-Agent": self.config.user_agent,
         }
+        if self.config.http_status_codes and send.prepared.version == "v2":
+            headers["X-Http-Status-Codes"] = "true"
+        return headers
 
 
 class Runtime(_RuntimeBase):

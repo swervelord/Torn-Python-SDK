@@ -126,6 +126,10 @@ class RuntimeConfig:
     user_agent: str = field(default=DEFAULT_USER_AGENT, repr=False)
     # The client-wide decode mode used when a call passes ``strict=None``.
     validation: Validation = "tolerant"
+    # Opt in to Torn's v2 HTTP status codes (``X-Http-Status-Codes: true``; never sent to v1). Torn then answers
+    # errors with their real status (403, 429, ...) instead of 200; the JSON error envelope is decoded either way.
+    # Torn announced this becomes the v2 default on June 1, 2027.
+    http_status_codes: bool = False
 
     def __post_init__(self) -> None:
         from math import isfinite

@@ -1,6 +1,6 @@
 {
   "$comment": "Minimum key access level of every operation, derived from each operation's `key` parameter in the official spec.",
-  "spec_version": "6.22.0",
+  "spec_version": "6.24.1",
   "order": [
     "public",
     "minimal",
@@ -1003,6 +1003,10 @@
     },
     "getWarfareTerritoryWars": {
       "path": "/faction/warfareterritory",
+      "access": "public"
+    },
+    "searchForumPosts": {
+      "path": "/forum/search",
       "access": "public"
     }
   }
