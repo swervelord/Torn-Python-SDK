@@ -172,6 +172,61 @@ class Company(Resource):
             path_args=path_args, version=version, options=options, legacy=legacy,
         ))
 
+    def incomechart(
+        self,
+        *,
+        cat: Literal['month', 'full'] | models.CompanyIncomeChartCategoryEnum | None = None,
+        sort: Literal['DESC', 'ASC'] | None = None,
+        timestamp: int | str | None = None,
+        comment: str | None = None,
+        query: Query | None = None,
+        path_args: Mapping[str, TargetValue] | None = None,
+        version: Version = "auto",
+        options: RequestOptions | None = None,
+        legacy: Sequence[str] | None = None,
+        strict: bool | None = None,
+    ) -> models.CompanyIncomeChartResponse:
+        extra_filters: dict[str, QueryValue] = {}
+        if cat is not None:
+            extra_filters['cat'] = cat
+        if sort is not None:
+            extra_filters['sort'] = sort
+        if timestamp is not None:
+            extra_filters['timestamp'] = timestamp
+        if comment is not None:
+            extra_filters['comment'] = comment
+        return self.select(
+            selections.company.incomechart, query=merge_filters(query, extra_filters),
+            path_args=path_args, version=version, options=options, legacy=legacy, strict=strict,
+        )
+
+    def incomechart_raw(
+        self,
+        *,
+        cat: Literal['month', 'full'] | models.CompanyIncomeChartCategoryEnum | None = None,
+        sort: Literal['DESC', 'ASC'] | None = None,
+        timestamp: int | str | None = None,
+        comment: str | None = None,
+        query: Query | None = None,
+        path_args: Mapping[str, TargetValue] | None = None,
+        version: Version = "auto",
+        options: RequestOptions | None = None,
+        legacy: Sequence[str] | None = None,
+    ) -> dict[str, JsonValue]:
+        extra_filters: dict[str, QueryValue] = {}
+        if cat is not None:
+            extra_filters['cat'] = cat
+        if sort is not None:
+            extra_filters['sort'] = sort
+        if timestamp is not None:
+            extra_filters['timestamp'] = timestamp
+        if comment is not None:
+            extra_filters['comment'] = comment
+        return cast('dict[str, JsonValue]', self._raw_selected(
+            selections.company.incomechart, query=merge_filters(query, extra_filters),
+            path_args=path_args, version=version, options=options, legacy=legacy,
+        ))
+
     def lookup(
         self,
         *,
@@ -1707,6 +1762,7 @@ class Faction(Resource):
         from_: int | None = None,
         cat: Literal['main', 'attack', 'armoryDeposit', 'armoryAction', 'territoryWar', 'rankedWar', 'territoryGain', 'chain', 'crime', 'membership', 'depositFunds', 'giveFunds'] | models.FactionNewsCategory | None = None,
         timestamp: int | str | None = None,
+        nanostamp: str | None = None,
         comment: str | None = None,
         query: Query | None = None,
         path_args: Mapping[str, TargetValue] | None = None,
@@ -1714,7 +1770,7 @@ class Faction(Resource):
         options: RequestOptions | None = None,
         legacy: Sequence[str] | None = None,
         strict: bool | None = None,
-    ) -> models.NewsResponse:
+    ) -> models.FactionNewsResponse:
         extra_filters: dict[str, QueryValue] = {}
         if striptags is not None:
             extra_filters['striptags'] = striptags
@@ -1730,6 +1786,8 @@ class Faction(Resource):
             extra_filters['cat'] = cat
         if timestamp is not None:
             extra_filters['timestamp'] = timestamp
+        if nanostamp is not None:
+            extra_filters['nanostamp'] = nanostamp
         if comment is not None:
             extra_filters['comment'] = comment
         return self.select(
@@ -1747,6 +1805,7 @@ class Faction(Resource):
         from_: int | None = None,
         cat: Literal['main', 'attack', 'armoryDeposit', 'armoryAction', 'territoryWar', 'rankedWar', 'territoryGain', 'chain', 'crime', 'membership', 'depositFunds', 'giveFunds'] | models.FactionNewsCategory | None = None,
         timestamp: int | str | None = None,
+        nanostamp: str | None = None,
         comment: str | None = None,
         query: Query | None = None,
         path_args: Mapping[str, TargetValue] | None = None,
@@ -1769,6 +1828,8 @@ class Faction(Resource):
             extra_filters['cat'] = cat
         if timestamp is not None:
             extra_filters['timestamp'] = timestamp
+        if nanostamp is not None:
+            extra_filters['nanostamp'] = nanostamp
         if comment is not None:
             extra_filters['comment'] = comment
         return cast('dict[str, JsonValue]', self._raw_selected(
@@ -5896,6 +5957,49 @@ class Torn(Resource):
             path_args=path_args, version=version, options=options, legacy=legacy,
         ))
 
+    def itembonuses(
+        self,
+        *,
+        timestamp: int | str | None = None,
+        comment: str | None = None,
+        query: Query | None = None,
+        path_args: Mapping[str, TargetValue] | None = None,
+        version: Version = "auto",
+        options: RequestOptions | None = None,
+        legacy: Sequence[str] | None = None,
+        strict: bool | None = None,
+    ) -> models.TornItemBonusesResponse:
+        extra_filters: dict[str, QueryValue] = {}
+        if timestamp is not None:
+            extra_filters['timestamp'] = timestamp
+        if comment is not None:
+            extra_filters['comment'] = comment
+        return self.select(
+            selections.torn.itembonuses, query=merge_filters(query, extra_filters),
+            path_args=path_args, version=version, options=options, legacy=legacy, strict=strict,
+        )
+
+    def itembonuses_raw(
+        self,
+        *,
+        timestamp: int | str | None = None,
+        comment: str | None = None,
+        query: Query | None = None,
+        path_args: Mapping[str, TargetValue] | None = None,
+        version: Version = "auto",
+        options: RequestOptions | None = None,
+        legacy: Sequence[str] | None = None,
+    ) -> dict[str, JsonValue]:
+        extra_filters: dict[str, QueryValue] = {}
+        if timestamp is not None:
+            extra_filters['timestamp'] = timestamp
+        if comment is not None:
+            extra_filters['comment'] = comment
+        return cast('dict[str, JsonValue]', self._raw_selected(
+            selections.torn.itembonuses, query=merge_filters(query, extra_filters),
+            path_args=path_args, version=version, options=options, legacy=legacy,
+        ))
+
     def itemdetails(
         self,
         *,
@@ -6745,6 +6849,7 @@ class Torn(Resource):
         *,
         timestamp: int | str | None = None,
         comment: str | None = None,
+        cat: Literal['hour', 'day', 'week', 'month', 'year', 'full'] | models.TornStockChartCategoryEnum | None = None,
         query: Query | None = None,
         path_args: Mapping[str, TargetValue] | None = None,
         version: Version = "auto",
@@ -6757,6 +6862,8 @@ class Torn(Resource):
             extra_filters['timestamp'] = timestamp
         if comment is not None:
             extra_filters['comment'] = comment
+        if cat is not None:
+            extra_filters['cat'] = cat
         return self.select(
             selections.torn.stocks, query=merge_filters(query, extra_filters),
             path_args=path_args, version=version, options=options, legacy=legacy, strict=strict,
@@ -6767,6 +6874,7 @@ class Torn(Resource):
         *,
         timestamp: int | str | None = None,
         comment: str | None = None,
+        cat: Literal['hour', 'day', 'week', 'month', 'year', 'full'] | models.TornStockChartCategoryEnum | None = None,
         query: Query | None = None,
         path_args: Mapping[str, TargetValue] | None = None,
         version: Version = "auto",
@@ -6778,6 +6886,8 @@ class Torn(Resource):
             extra_filters['timestamp'] = timestamp
         if comment is not None:
             extra_filters['comment'] = comment
+        if cat is not None:
+            extra_filters['cat'] = cat
         return cast('dict[str, JsonValue]', self._raw_selected(
             selections.torn.stocks, query=merge_filters(query, extra_filters),
             path_args=path_args, version=version, options=options, legacy=legacy,
@@ -7421,6 +7531,49 @@ class User(Resource):
             extra_filters['comment'] = comment
         return cast('dict[str, JsonValue]', self._raw_selected(
             selections.user.bazaar, query=merge_filters(query, extra_filters),
+            path_args=path_args, version=version, options=options, legacy=legacy,
+        ))
+
+    def bloodtype(
+        self,
+        *,
+        timestamp: int | str | None = None,
+        comment: str | None = None,
+        query: Query | None = None,
+        path_args: Mapping[str, TargetValue] | None = None,
+        version: Version = "auto",
+        options: RequestOptions | None = None,
+        legacy: Sequence[str] | None = None,
+        strict: bool | None = None,
+    ) -> models.UserBloodTypeResponse:
+        extra_filters: dict[str, QueryValue] = {}
+        if timestamp is not None:
+            extra_filters['timestamp'] = timestamp
+        if comment is not None:
+            extra_filters['comment'] = comment
+        return self.select(
+            selections.user.bloodtype, query=merge_filters(query, extra_filters),
+            path_args=path_args, version=version, options=options, legacy=legacy, strict=strict,
+        )
+
+    def bloodtype_raw(
+        self,
+        *,
+        timestamp: int | str | None = None,
+        comment: str | None = None,
+        query: Query | None = None,
+        path_args: Mapping[str, TargetValue] | None = None,
+        version: Version = "auto",
+        options: RequestOptions | None = None,
+        legacy: Sequence[str] | None = None,
+    ) -> dict[str, JsonValue]:
+        extra_filters: dict[str, QueryValue] = {}
+        if timestamp is not None:
+            extra_filters['timestamp'] = timestamp
+        if comment is not None:
+            extra_filters['comment'] = comment
+        return cast('dict[str, JsonValue]', self._raw_selected(
+            selections.user.bloodtype, query=merge_filters(query, extra_filters),
             path_args=path_args, version=version, options=options, legacy=legacy,
         ))
 
@@ -9654,6 +9807,79 @@ class User(Resource):
             path_args=path_args, version=version, options=options, legacy=legacy,
         ))
 
+    def playerlists(
+        self,
+        *,
+        cat: Literal['friends', 'enemies', 'targets', 'ignored', 'ignoredby'] | models.UserPlayerListsCategoryEnum | None = None,
+        striptags: Literal['true', 'false'] | None = None,
+        limit: int | None = None,
+        offset: int | None = None,
+        sort: Literal['DESC', 'ASC'] | None = None,
+        timestamp: int | str | None = None,
+        comment: str | None = None,
+        query: Query | None = None,
+        path_args: Mapping[str, TargetValue] | None = None,
+        version: Version = "auto",
+        options: RequestOptions | None = None,
+        legacy: Sequence[str] | None = None,
+        strict: bool | None = None,
+    ) -> models.UserPlayerListsResponse:
+        extra_filters: dict[str, QueryValue] = {}
+        if cat is not None:
+            extra_filters['cat'] = cat
+        if striptags is not None:
+            extra_filters['striptags'] = striptags
+        if limit is not None:
+            extra_filters['limit'] = limit
+        if offset is not None:
+            extra_filters['offset'] = offset
+        if sort is not None:
+            extra_filters['sort'] = sort
+        if timestamp is not None:
+            extra_filters['timestamp'] = timestamp
+        if comment is not None:
+            extra_filters['comment'] = comment
+        return self.select(
+            selections.user.playerlists, query=merge_filters(query, extra_filters),
+            path_args=path_args, version=version, options=options, legacy=legacy, strict=strict,
+        )
+
+    def playerlists_raw(
+        self,
+        *,
+        cat: Literal['friends', 'enemies', 'targets', 'ignored', 'ignoredby'] | models.UserPlayerListsCategoryEnum | None = None,
+        striptags: Literal['true', 'false'] | None = None,
+        limit: int | None = None,
+        offset: int | None = None,
+        sort: Literal['DESC', 'ASC'] | None = None,
+        timestamp: int | str | None = None,
+        comment: str | None = None,
+        query: Query | None = None,
+        path_args: Mapping[str, TargetValue] | None = None,
+        version: Version = "auto",
+        options: RequestOptions | None = None,
+        legacy: Sequence[str] | None = None,
+    ) -> dict[str, JsonValue]:
+        extra_filters: dict[str, QueryValue] = {}
+        if cat is not None:
+            extra_filters['cat'] = cat
+        if striptags is not None:
+            extra_filters['striptags'] = striptags
+        if limit is not None:
+            extra_filters['limit'] = limit
+        if offset is not None:
+            extra_filters['offset'] = offset
+        if sort is not None:
+            extra_filters['sort'] = sort
+        if timestamp is not None:
+            extra_filters['timestamp'] = timestamp
+        if comment is not None:
+            extra_filters['comment'] = comment
+        return cast('dict[str, JsonValue]', self._raw_selected(
+            selections.user.playerlists, query=merge_filters(query, extra_filters),
+            path_args=path_args, version=version, options=options, legacy=legacy,
+        ))
+
     def profile(
         self,
         *,
@@ -9920,6 +10146,67 @@ class User(Resource):
             extra_filters['comment'] = comment
         return cast('dict[str, JsonValue]', self._raw_selected(
             selections.user.racingrecords, query=merge_filters(query, extra_filters),
+            path_args=path_args, version=version, options=options, legacy=legacy,
+        ))
+
+    def referrals(
+        self,
+        *,
+        striptags: Literal['true', 'false'] | None = None,
+        limit: int | None = None,
+        offset: int | None = None,
+        timestamp: int | str | None = None,
+        comment: str | None = None,
+        query: Query | None = None,
+        path_args: Mapping[str, TargetValue] | None = None,
+        version: Version = "auto",
+        options: RequestOptions | None = None,
+        legacy: Sequence[str] | None = None,
+        strict: bool | None = None,
+    ) -> models.UserReferralsResponse:
+        extra_filters: dict[str, QueryValue] = {}
+        if striptags is not None:
+            extra_filters['striptags'] = striptags
+        if limit is not None:
+            extra_filters['limit'] = limit
+        if offset is not None:
+            extra_filters['offset'] = offset
+        if timestamp is not None:
+            extra_filters['timestamp'] = timestamp
+        if comment is not None:
+            extra_filters['comment'] = comment
+        return self.select(
+            selections.user.referrals, query=merge_filters(query, extra_filters),
+            path_args=path_args, version=version, options=options, legacy=legacy, strict=strict,
+        )
+
+    def referrals_raw(
+        self,
+        *,
+        striptags: Literal['true', 'false'] | None = None,
+        limit: int | None = None,
+        offset: int | None = None,
+        timestamp: int | str | None = None,
+        comment: str | None = None,
+        query: Query | None = None,
+        path_args: Mapping[str, TargetValue] | None = None,
+        version: Version = "auto",
+        options: RequestOptions | None = None,
+        legacy: Sequence[str] | None = None,
+    ) -> dict[str, JsonValue]:
+        extra_filters: dict[str, QueryValue] = {}
+        if striptags is not None:
+            extra_filters['striptags'] = striptags
+        if limit is not None:
+            extra_filters['limit'] = limit
+        if offset is not None:
+            extra_filters['offset'] = offset
+        if timestamp is not None:
+            extra_filters['timestamp'] = timestamp
+        if comment is not None:
+            extra_filters['comment'] = comment
+        return cast('dict[str, JsonValue]', self._raw_selected(
+            selections.user.referrals, query=merge_filters(query, extra_filters),
             path_args=path_args, version=version, options=options, legacy=legacy,
         ))
 
@@ -10213,7 +10500,7 @@ class User(Resource):
         self,
         *,
         name: str | None = None,
-        filters: Sequence[Literal['married', 'notMarried', 'traveling', 'notTraveling', 'inFaction', 'notInFaction', 'inCompany', 'notInCompany', 'inHospital', 'notInHospital', 'inJail', 'notInJail', 'inFederalJail', 'notInFederalJail', 'male', 'female', 'enby', 'lastActionNow', 'lastActionRecent', 'lastActionHourAgo', 'lastActionDayAgo', 'lastActionWeekAgo', 'lastActionMonthAgo', 'lastActionYearAgo'] | Annotated[str, Field(pattern='^(level|daysOld|offences):(=|!=|<|<=|>=|>|Equal|NotEqual|Less|LessOrEqual|GreaterOrEqual|Greater):\\d+$')] | Annotated[str, Field(pattern='^factions:\\d+(;\\d+)*$')]] | None = None,
+        filters: Sequence[Literal['married', 'notMarried', 'traveling', 'notTraveling', 'inFaction', 'notInFaction', 'inCompany', 'notInCompany', 'inHospital', 'notInHospital', 'inJail', 'notInJail', 'inFederalJail', 'notInFederalJail', 'isOkay', 'notIsOkay', 'male', 'female', 'enby', 'lastActionNow', 'lastActionRecent', 'lastActionHourAgo', 'lastActionDayAgo', 'lastActionWeekAgo', 'lastActionMonthAgo', 'lastActionYearAgo'] | Annotated[str, Field(pattern='^(level|daysOld|offences):(=|!=|<|<=|>=|>|Equal|NotEqual|Less|LessOrEqual|GreaterOrEqual|Greater):\\d+$')] | Annotated[str, Field(pattern='^factions:\\d+(;\\d+)*$')]] | None = None,
         offset: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         cursor: str | None = None,
@@ -10250,7 +10537,7 @@ class User(Resource):
         self,
         *,
         name: str | None = None,
-        filters: Sequence[Literal['married', 'notMarried', 'traveling', 'notTraveling', 'inFaction', 'notInFaction', 'inCompany', 'notInCompany', 'inHospital', 'notInHospital', 'inJail', 'notInJail', 'inFederalJail', 'notInFederalJail', 'male', 'female', 'enby', 'lastActionNow', 'lastActionRecent', 'lastActionHourAgo', 'lastActionDayAgo', 'lastActionWeekAgo', 'lastActionMonthAgo', 'lastActionYearAgo'] | Annotated[str, Field(pattern='^(level|daysOld|offences):(=|!=|<|<=|>=|>|Equal|NotEqual|Less|LessOrEqual|GreaterOrEqual|Greater):\\d+$')] | Annotated[str, Field(pattern='^factions:\\d+(;\\d+)*$')]] | None = None,
+        filters: Sequence[Literal['married', 'notMarried', 'traveling', 'notTraveling', 'inFaction', 'notInFaction', 'inCompany', 'notInCompany', 'inHospital', 'notInHospital', 'inJail', 'notInJail', 'inFederalJail', 'notInFederalJail', 'isOkay', 'notIsOkay', 'male', 'female', 'enby', 'lastActionNow', 'lastActionRecent', 'lastActionHourAgo', 'lastActionDayAgo', 'lastActionWeekAgo', 'lastActionMonthAgo', 'lastActionYearAgo'] | Annotated[str, Field(pattern='^(level|daysOld|offences):(=|!=|<|<=|>=|>|Equal|NotEqual|Less|LessOrEqual|GreaterOrEqual|Greater):\\d+$')] | Annotated[str, Field(pattern='^factions:\\d+(;\\d+)*$')]] | None = None,
         offset: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         cursor: str | None = None,
@@ -11090,6 +11377,61 @@ class AsyncCompany(AsyncResource):
             extra_filters['comment'] = comment
         return cast('dict[str, JsonValue]', await self._raw_selected(
             selections.company.employees, query=merge_filters(query, extra_filters),
+            path_args=path_args, version=version, options=options, legacy=legacy,
+        ))
+
+    async def incomechart(
+        self,
+        *,
+        cat: Literal['month', 'full'] | models.CompanyIncomeChartCategoryEnum | None = None,
+        sort: Literal['DESC', 'ASC'] | None = None,
+        timestamp: int | str | None = None,
+        comment: str | None = None,
+        query: Query | None = None,
+        path_args: Mapping[str, TargetValue] | None = None,
+        version: Version = "auto",
+        options: RequestOptions | None = None,
+        legacy: Sequence[str] | None = None,
+        strict: bool | None = None,
+    ) -> models.CompanyIncomeChartResponse:
+        extra_filters: dict[str, QueryValue] = {}
+        if cat is not None:
+            extra_filters['cat'] = cat
+        if sort is not None:
+            extra_filters['sort'] = sort
+        if timestamp is not None:
+            extra_filters['timestamp'] = timestamp
+        if comment is not None:
+            extra_filters['comment'] = comment
+        return await self.select(
+            selections.company.incomechart, query=merge_filters(query, extra_filters),
+            path_args=path_args, version=version, options=options, legacy=legacy, strict=strict,
+        )
+
+    async def incomechart_raw(
+        self,
+        *,
+        cat: Literal['month', 'full'] | models.CompanyIncomeChartCategoryEnum | None = None,
+        sort: Literal['DESC', 'ASC'] | None = None,
+        timestamp: int | str | None = None,
+        comment: str | None = None,
+        query: Query | None = None,
+        path_args: Mapping[str, TargetValue] | None = None,
+        version: Version = "auto",
+        options: RequestOptions | None = None,
+        legacy: Sequence[str] | None = None,
+    ) -> dict[str, JsonValue]:
+        extra_filters: dict[str, QueryValue] = {}
+        if cat is not None:
+            extra_filters['cat'] = cat
+        if sort is not None:
+            extra_filters['sort'] = sort
+        if timestamp is not None:
+            extra_filters['timestamp'] = timestamp
+        if comment is not None:
+            extra_filters['comment'] = comment
+        return cast('dict[str, JsonValue]', await self._raw_selected(
+            selections.company.incomechart, query=merge_filters(query, extra_filters),
             path_args=path_args, version=version, options=options, legacy=legacy,
         ))
 
@@ -12628,6 +12970,7 @@ class AsyncFaction(AsyncResource):
         from_: int | None = None,
         cat: Literal['main', 'attack', 'armoryDeposit', 'armoryAction', 'territoryWar', 'rankedWar', 'territoryGain', 'chain', 'crime', 'membership', 'depositFunds', 'giveFunds'] | models.FactionNewsCategory | None = None,
         timestamp: int | str | None = None,
+        nanostamp: str | None = None,
         comment: str | None = None,
         query: Query | None = None,
         path_args: Mapping[str, TargetValue] | None = None,
@@ -12635,7 +12978,7 @@ class AsyncFaction(AsyncResource):
         options: RequestOptions | None = None,
         legacy: Sequence[str] | None = None,
         strict: bool | None = None,
-    ) -> models.NewsResponse:
+    ) -> models.FactionNewsResponse:
         extra_filters: dict[str, QueryValue] = {}
         if striptags is not None:
             extra_filters['striptags'] = striptags
@@ -12651,6 +12994,8 @@ class AsyncFaction(AsyncResource):
             extra_filters['cat'] = cat
         if timestamp is not None:
             extra_filters['timestamp'] = timestamp
+        if nanostamp is not None:
+            extra_filters['nanostamp'] = nanostamp
         if comment is not None:
             extra_filters['comment'] = comment
         return await self.select(
@@ -12668,6 +13013,7 @@ class AsyncFaction(AsyncResource):
         from_: int | None = None,
         cat: Literal['main', 'attack', 'armoryDeposit', 'armoryAction', 'territoryWar', 'rankedWar', 'territoryGain', 'chain', 'crime', 'membership', 'depositFunds', 'giveFunds'] | models.FactionNewsCategory | None = None,
         timestamp: int | str | None = None,
+        nanostamp: str | None = None,
         comment: str | None = None,
         query: Query | None = None,
         path_args: Mapping[str, TargetValue] | None = None,
@@ -12690,6 +13036,8 @@ class AsyncFaction(AsyncResource):
             extra_filters['cat'] = cat
         if timestamp is not None:
             extra_filters['timestamp'] = timestamp
+        if nanostamp is not None:
+            extra_filters['nanostamp'] = nanostamp
         if comment is not None:
             extra_filters['comment'] = comment
         return cast('dict[str, JsonValue]', await self._raw_selected(
@@ -16817,6 +17165,49 @@ class AsyncTorn(AsyncResource):
             path_args=path_args, version=version, options=options, legacy=legacy,
         ))
 
+    async def itembonuses(
+        self,
+        *,
+        timestamp: int | str | None = None,
+        comment: str | None = None,
+        query: Query | None = None,
+        path_args: Mapping[str, TargetValue] | None = None,
+        version: Version = "auto",
+        options: RequestOptions | None = None,
+        legacy: Sequence[str] | None = None,
+        strict: bool | None = None,
+    ) -> models.TornItemBonusesResponse:
+        extra_filters: dict[str, QueryValue] = {}
+        if timestamp is not None:
+            extra_filters['timestamp'] = timestamp
+        if comment is not None:
+            extra_filters['comment'] = comment
+        return await self.select(
+            selections.torn.itembonuses, query=merge_filters(query, extra_filters),
+            path_args=path_args, version=version, options=options, legacy=legacy, strict=strict,
+        )
+
+    async def itembonuses_raw(
+        self,
+        *,
+        timestamp: int | str | None = None,
+        comment: str | None = None,
+        query: Query | None = None,
+        path_args: Mapping[str, TargetValue] | None = None,
+        version: Version = "auto",
+        options: RequestOptions | None = None,
+        legacy: Sequence[str] | None = None,
+    ) -> dict[str, JsonValue]:
+        extra_filters: dict[str, QueryValue] = {}
+        if timestamp is not None:
+            extra_filters['timestamp'] = timestamp
+        if comment is not None:
+            extra_filters['comment'] = comment
+        return cast('dict[str, JsonValue]', await self._raw_selected(
+            selections.torn.itembonuses, query=merge_filters(query, extra_filters),
+            path_args=path_args, version=version, options=options, legacy=legacy,
+        ))
+
     async def itemdetails(
         self,
         *,
@@ -17666,6 +18057,7 @@ class AsyncTorn(AsyncResource):
         *,
         timestamp: int | str | None = None,
         comment: str | None = None,
+        cat: Literal['hour', 'day', 'week', 'month', 'year', 'full'] | models.TornStockChartCategoryEnum | None = None,
         query: Query | None = None,
         path_args: Mapping[str, TargetValue] | None = None,
         version: Version = "auto",
@@ -17678,6 +18070,8 @@ class AsyncTorn(AsyncResource):
             extra_filters['timestamp'] = timestamp
         if comment is not None:
             extra_filters['comment'] = comment
+        if cat is not None:
+            extra_filters['cat'] = cat
         return await self.select(
             selections.torn.stocks, query=merge_filters(query, extra_filters),
             path_args=path_args, version=version, options=options, legacy=legacy, strict=strict,
@@ -17688,6 +18082,7 @@ class AsyncTorn(AsyncResource):
         *,
         timestamp: int | str | None = None,
         comment: str | None = None,
+        cat: Literal['hour', 'day', 'week', 'month', 'year', 'full'] | models.TornStockChartCategoryEnum | None = None,
         query: Query | None = None,
         path_args: Mapping[str, TargetValue] | None = None,
         version: Version = "auto",
@@ -17699,6 +18094,8 @@ class AsyncTorn(AsyncResource):
             extra_filters['timestamp'] = timestamp
         if comment is not None:
             extra_filters['comment'] = comment
+        if cat is not None:
+            extra_filters['cat'] = cat
         return cast('dict[str, JsonValue]', await self._raw_selected(
             selections.torn.stocks, query=merge_filters(query, extra_filters),
             path_args=path_args, version=version, options=options, legacy=legacy,
@@ -18342,6 +18739,49 @@ class AsyncUser(AsyncResource):
             extra_filters['comment'] = comment
         return cast('dict[str, JsonValue]', await self._raw_selected(
             selections.user.bazaar, query=merge_filters(query, extra_filters),
+            path_args=path_args, version=version, options=options, legacy=legacy,
+        ))
+
+    async def bloodtype(
+        self,
+        *,
+        timestamp: int | str | None = None,
+        comment: str | None = None,
+        query: Query | None = None,
+        path_args: Mapping[str, TargetValue] | None = None,
+        version: Version = "auto",
+        options: RequestOptions | None = None,
+        legacy: Sequence[str] | None = None,
+        strict: bool | None = None,
+    ) -> models.UserBloodTypeResponse:
+        extra_filters: dict[str, QueryValue] = {}
+        if timestamp is not None:
+            extra_filters['timestamp'] = timestamp
+        if comment is not None:
+            extra_filters['comment'] = comment
+        return await self.select(
+            selections.user.bloodtype, query=merge_filters(query, extra_filters),
+            path_args=path_args, version=version, options=options, legacy=legacy, strict=strict,
+        )
+
+    async def bloodtype_raw(
+        self,
+        *,
+        timestamp: int | str | None = None,
+        comment: str | None = None,
+        query: Query | None = None,
+        path_args: Mapping[str, TargetValue] | None = None,
+        version: Version = "auto",
+        options: RequestOptions | None = None,
+        legacy: Sequence[str] | None = None,
+    ) -> dict[str, JsonValue]:
+        extra_filters: dict[str, QueryValue] = {}
+        if timestamp is not None:
+            extra_filters['timestamp'] = timestamp
+        if comment is not None:
+            extra_filters['comment'] = comment
+        return cast('dict[str, JsonValue]', await self._raw_selected(
+            selections.user.bloodtype, query=merge_filters(query, extra_filters),
             path_args=path_args, version=version, options=options, legacy=legacy,
         ))
 
@@ -20575,6 +21015,79 @@ class AsyncUser(AsyncResource):
             path_args=path_args, version=version, options=options, legacy=legacy,
         ))
 
+    async def playerlists(
+        self,
+        *,
+        cat: Literal['friends', 'enemies', 'targets', 'ignored', 'ignoredby'] | models.UserPlayerListsCategoryEnum | None = None,
+        striptags: Literal['true', 'false'] | None = None,
+        limit: int | None = None,
+        offset: int | None = None,
+        sort: Literal['DESC', 'ASC'] | None = None,
+        timestamp: int | str | None = None,
+        comment: str | None = None,
+        query: Query | None = None,
+        path_args: Mapping[str, TargetValue] | None = None,
+        version: Version = "auto",
+        options: RequestOptions | None = None,
+        legacy: Sequence[str] | None = None,
+        strict: bool | None = None,
+    ) -> models.UserPlayerListsResponse:
+        extra_filters: dict[str, QueryValue] = {}
+        if cat is not None:
+            extra_filters['cat'] = cat
+        if striptags is not None:
+            extra_filters['striptags'] = striptags
+        if limit is not None:
+            extra_filters['limit'] = limit
+        if offset is not None:
+            extra_filters['offset'] = offset
+        if sort is not None:
+            extra_filters['sort'] = sort
+        if timestamp is not None:
+            extra_filters['timestamp'] = timestamp
+        if comment is not None:
+            extra_filters['comment'] = comment
+        return await self.select(
+            selections.user.playerlists, query=merge_filters(query, extra_filters),
+            path_args=path_args, version=version, options=options, legacy=legacy, strict=strict,
+        )
+
+    async def playerlists_raw(
+        self,
+        *,
+        cat: Literal['friends', 'enemies', 'targets', 'ignored', 'ignoredby'] | models.UserPlayerListsCategoryEnum | None = None,
+        striptags: Literal['true', 'false'] | None = None,
+        limit: int | None = None,
+        offset: int | None = None,
+        sort: Literal['DESC', 'ASC'] | None = None,
+        timestamp: int | str | None = None,
+        comment: str | None = None,
+        query: Query | None = None,
+        path_args: Mapping[str, TargetValue] | None = None,
+        version: Version = "auto",
+        options: RequestOptions | None = None,
+        legacy: Sequence[str] | None = None,
+    ) -> dict[str, JsonValue]:
+        extra_filters: dict[str, QueryValue] = {}
+        if cat is not None:
+            extra_filters['cat'] = cat
+        if striptags is not None:
+            extra_filters['striptags'] = striptags
+        if limit is not None:
+            extra_filters['limit'] = limit
+        if offset is not None:
+            extra_filters['offset'] = offset
+        if sort is not None:
+            extra_filters['sort'] = sort
+        if timestamp is not None:
+            extra_filters['timestamp'] = timestamp
+        if comment is not None:
+            extra_filters['comment'] = comment
+        return cast('dict[str, JsonValue]', await self._raw_selected(
+            selections.user.playerlists, query=merge_filters(query, extra_filters),
+            path_args=path_args, version=version, options=options, legacy=legacy,
+        ))
+
     async def profile(
         self,
         *,
@@ -20841,6 +21354,67 @@ class AsyncUser(AsyncResource):
             extra_filters['comment'] = comment
         return cast('dict[str, JsonValue]', await self._raw_selected(
             selections.user.racingrecords, query=merge_filters(query, extra_filters),
+            path_args=path_args, version=version, options=options, legacy=legacy,
+        ))
+
+    async def referrals(
+        self,
+        *,
+        striptags: Literal['true', 'false'] | None = None,
+        limit: int | None = None,
+        offset: int | None = None,
+        timestamp: int | str | None = None,
+        comment: str | None = None,
+        query: Query | None = None,
+        path_args: Mapping[str, TargetValue] | None = None,
+        version: Version = "auto",
+        options: RequestOptions | None = None,
+        legacy: Sequence[str] | None = None,
+        strict: bool | None = None,
+    ) -> models.UserReferralsResponse:
+        extra_filters: dict[str, QueryValue] = {}
+        if striptags is not None:
+            extra_filters['striptags'] = striptags
+        if limit is not None:
+            extra_filters['limit'] = limit
+        if offset is not None:
+            extra_filters['offset'] = offset
+        if timestamp is not None:
+            extra_filters['timestamp'] = timestamp
+        if comment is not None:
+            extra_filters['comment'] = comment
+        return await self.select(
+            selections.user.referrals, query=merge_filters(query, extra_filters),
+            path_args=path_args, version=version, options=options, legacy=legacy, strict=strict,
+        )
+
+    async def referrals_raw(
+        self,
+        *,
+        striptags: Literal['true', 'false'] | None = None,
+        limit: int | None = None,
+        offset: int | None = None,
+        timestamp: int | str | None = None,
+        comment: str | None = None,
+        query: Query | None = None,
+        path_args: Mapping[str, TargetValue] | None = None,
+        version: Version = "auto",
+        options: RequestOptions | None = None,
+        legacy: Sequence[str] | None = None,
+    ) -> dict[str, JsonValue]:
+        extra_filters: dict[str, QueryValue] = {}
+        if striptags is not None:
+            extra_filters['striptags'] = striptags
+        if limit is not None:
+            extra_filters['limit'] = limit
+        if offset is not None:
+            extra_filters['offset'] = offset
+        if timestamp is not None:
+            extra_filters['timestamp'] = timestamp
+        if comment is not None:
+            extra_filters['comment'] = comment
+        return cast('dict[str, JsonValue]', await self._raw_selected(
+            selections.user.referrals, query=merge_filters(query, extra_filters),
             path_args=path_args, version=version, options=options, legacy=legacy,
         ))
 
@@ -21134,7 +21708,7 @@ class AsyncUser(AsyncResource):
         self,
         *,
         name: str | None = None,
-        filters: Sequence[Literal['married', 'notMarried', 'traveling', 'notTraveling', 'inFaction', 'notInFaction', 'inCompany', 'notInCompany', 'inHospital', 'notInHospital', 'inJail', 'notInJail', 'inFederalJail', 'notInFederalJail', 'male', 'female', 'enby', 'lastActionNow', 'lastActionRecent', 'lastActionHourAgo', 'lastActionDayAgo', 'lastActionWeekAgo', 'lastActionMonthAgo', 'lastActionYearAgo'] | Annotated[str, Field(pattern='^(level|daysOld|offences):(=|!=|<|<=|>=|>|Equal|NotEqual|Less|LessOrEqual|GreaterOrEqual|Greater):\\d+$')] | Annotated[str, Field(pattern='^factions:\\d+(;\\d+)*$')]] | None = None,
+        filters: Sequence[Literal['married', 'notMarried', 'traveling', 'notTraveling', 'inFaction', 'notInFaction', 'inCompany', 'notInCompany', 'inHospital', 'notInHospital', 'inJail', 'notInJail', 'inFederalJail', 'notInFederalJail', 'isOkay', 'notIsOkay', 'male', 'female', 'enby', 'lastActionNow', 'lastActionRecent', 'lastActionHourAgo', 'lastActionDayAgo', 'lastActionWeekAgo', 'lastActionMonthAgo', 'lastActionYearAgo'] | Annotated[str, Field(pattern='^(level|daysOld|offences):(=|!=|<|<=|>=|>|Equal|NotEqual|Less|LessOrEqual|GreaterOrEqual|Greater):\\d+$')] | Annotated[str, Field(pattern='^factions:\\d+(;\\d+)*$')]] | None = None,
         offset: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         cursor: str | None = None,
@@ -21171,7 +21745,7 @@ class AsyncUser(AsyncResource):
         self,
         *,
         name: str | None = None,
-        filters: Sequence[Literal['married', 'notMarried', 'traveling', 'notTraveling', 'inFaction', 'notInFaction', 'inCompany', 'notInCompany', 'inHospital', 'notInHospital', 'inJail', 'notInJail', 'inFederalJail', 'notInFederalJail', 'male', 'female', 'enby', 'lastActionNow', 'lastActionRecent', 'lastActionHourAgo', 'lastActionDayAgo', 'lastActionWeekAgo', 'lastActionMonthAgo', 'lastActionYearAgo'] | Annotated[str, Field(pattern='^(level|daysOld|offences):(=|!=|<|<=|>=|>|Equal|NotEqual|Less|LessOrEqual|GreaterOrEqual|Greater):\\d+$')] | Annotated[str, Field(pattern='^factions:\\d+(;\\d+)*$')]] | None = None,
+        filters: Sequence[Literal['married', 'notMarried', 'traveling', 'notTraveling', 'inFaction', 'notInFaction', 'inCompany', 'notInCompany', 'inHospital', 'notInHospital', 'inJail', 'notInJail', 'inFederalJail', 'notInFederalJail', 'isOkay', 'notIsOkay', 'male', 'female', 'enby', 'lastActionNow', 'lastActionRecent', 'lastActionHourAgo', 'lastActionDayAgo', 'lastActionWeekAgo', 'lastActionMonthAgo', 'lastActionYearAgo'] | Annotated[str, Field(pattern='^(level|daysOld|offences):(=|!=|<|<=|>=|>|Equal|NotEqual|Less|LessOrEqual|GreaterOrEqual|Greater):\\d+$')] | Annotated[str, Field(pattern='^factions:\\d+(;\\d+)*$')]] | None = None,
         offset: int | None = None,
         sort: Literal['DESC', 'ASC'] | None = None,
         cursor: str | None = None,

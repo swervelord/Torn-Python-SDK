@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "torn-python-sdk"
-version = "1.1.0"
+version = "1.2.0"
 description = "Fully typed synchronous and asynchronous SDK for the official Torn API"
 readme = "README.md"
 requires-python = ">=3.10"

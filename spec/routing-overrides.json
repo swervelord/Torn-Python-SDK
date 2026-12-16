@@ -29,6 +29,7 @@
     "torn/itemstats": {"domain":"itemIds","parameter":"ids","query":false},
     "torn/honors": {"domain":"honorIds","parameter":"ids","query":false},
     "torn/medals": {"domain":"medalIds","parameter":"ids","query":false},
+    "torn/itembonuses": {"domain":"itemBonusIds","parameter":"ids","query":false},
     "torn/territory": {"domain":"territoryIds","parameter":"ids","query":true},
     "market/auctionhouselisting": {"domain":"auctionListingId","parameter":"id","query":false},
     "market/auctionhouse": {"domain":"itemId","parameter":"id","query":false},

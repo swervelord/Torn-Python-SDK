@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0 — 2026-12-15
+
+- Supports Torn API v2 6.28.0 (256 operations, 806 schemas).
+- New selections, with sync and async helpers (and pagers for the paged ones): `user/playerlists`, `user/referrals`, `user/bloodtype`, `company/incomechart` (director only) and `torn/itembonuses` (all bonuses, or by ID).
+- `torn/{stockId}/stocks` takes `cat` (`hour`, `day`, `week`, `month`, `year`, `full`) for the chart period.
+- `faction/news` takes the `nanostamp` cursor and returns it in `_metadata`. Send it without `to` to page past 100 entries in one second.
+- Organized crimes: slot users gain `name` and payouts gain `amount` (null when the rewards included items). Both are optional in tolerant decoding so payloads stored earlier still decode; strict mode reports them as missing.
+- Fixed: `key/log` failed to decode when Torn sent a numeric parameter value (`limit`, `from`, `id`, `log`), because the spec documents only strings. The value is now a string or an integer, so typed code that reads it must handle both.
+- `user/search` accepts the `isOkay` and `notIsOkay` filters.
+- Deprecated by Torn: `user/list`, replaced by `user/playerlists` and removed on June 1, 2027. The same date now applies to crime `filters=<field>` and attack/revive `filters=idFilter`.
+- Compatibility note: faction news now has its own response type, `FactionNewsResponse` (previously `NewsResponse`). Company news is unchanged.
+
 ## 1.1.0 — 2026-12-12
 
 - Supports Torn API v2 6.24.1 (250 operations, 786 schemas).

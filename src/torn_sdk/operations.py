@@ -303,6 +303,33 @@ get_my_battlestats: Operation[GetMyBattlestatsParams, models.UserBattleStatsResp
 )
 
 
+class GetMyBloodTypeParams(RequestParams):
+    timestamp: int | str | None = Field(default=None)
+    comment: str | None = Field(default=None)
+
+
+get_my_blood_type: Operation[GetMyBloodTypeParams, models.UserBloodTypeResponse] = Operation(
+    id='getMyBloodType',
+    path='/user/bloodtype',
+    params=GetMyBloodTypeParams,
+    response=models.UserBloodTypeResponse,
+    parameters=(
+        Parameter('timestamp', 'query', False, (), None, True),
+        Parameter('comment', 'query', False, (), None, True),
+    ),
+    access='minimal',
+    cache_ttl=None,
+    paginated=False,
+    summary='Get your blood type and compatible blood bags',
+    stability='Unstable',
+    deprecated=False,
+    generic=False,
+    media_type='application/json',
+    item_field=None,
+    item_type=None,
+)
+
+
 class GetMyBountiesParams(RequestParams):
     timestamp: int | str | None = Field(default=None)
     comment: str | None = Field(default=None)
@@ -1533,7 +1560,7 @@ get_my_contacts_list: Operation[GetMyContactsListParams, models.UserListResponse
     paginated=True,
     summary='Get your friends, enemies or targets list',
     stability='Stable',
-    deprecated=False,
+    deprecated=True,
     generic=False,
     media_type='application/json',
     item_field=('list',),
@@ -2011,6 +2038,43 @@ get_user_personal_stats: Operation[GetUserPersonalStatsParams, models.UserPerson
 )
 
 
+class GetMyPlayerListsParams(RequestParams):
+    cat: Literal['friends', 'enemies', 'targets', 'ignored', 'ignoredby'] | models.UserPlayerListsCategoryEnum
+    striptags: Literal['true', 'false'] | None = Field(default=None)
+    limit: Annotated[int, Field(ge=1, le=50)] | None = Field(default=None)
+    offset: Annotated[int, Field(ge=0)] | None = Field(default=None)
+    sort: Literal['DESC', 'ASC'] | None = Field(default=None)
+    timestamp: int | str | None = Field(default=None)
+    comment: str | None = Field(default=None)
+
+
+get_my_player_lists: Operation[GetMyPlayerListsParams, models.UserPlayerListsResponse] = Operation(
+    id='getMyPlayerLists',
+    path='/user/playerlists',
+    params=GetMyPlayerListsParams,
+    response=models.UserPlayerListsResponse,
+    parameters=(
+        Parameter('cat', 'query', True, ('friends', 'enemies', 'targets', 'ignored', 'ignoredby'), None, True),
+        Parameter('striptags', 'query', False, ('true', 'false'), None, True),
+        Parameter('limit', 'query', False, (), None, True),
+        Parameter('offset', 'query', False, (), None, True),
+        Parameter('sort', 'query', False, ('DESC', 'ASC'), None, True),
+        Parameter('timestamp', 'query', False, (), None, True),
+        Parameter('comment', 'query', False, (), None, True),
+    ),
+    access='limited',
+    cache_ttl=None,
+    paginated=True,
+    summary='Get your friends, enemies, targets or ignore lists',
+    stability='Unstable',
+    deprecated=False,
+    generic=False,
+    media_type='application/json',
+    item_field=('playerlists',),
+    item_type=models.UserPlayerList,
+)
+
+
 class GetMyProfileParams(RequestParams):
     striptags: Literal['true', 'false'] | None = Field(default=None)
     timestamp: int | str | None = Field(default=None)
@@ -2259,6 +2323,39 @@ get_my_racing_records: Operation[GetMyRacingRecordsParams, models.UserRacingReco
 )
 
 
+class GetMyReferralsParams(RequestParams):
+    striptags: Literal['true', 'false'] | None = Field(default=None)
+    limit: Annotated[int, Field(ge=1, le=100)] | None = Field(default=None)
+    offset: Annotated[int, Field(ge=0)] | None = Field(default=None)
+    timestamp: int | str | None = Field(default=None)
+    comment: str | None = Field(default=None)
+
+
+get_my_referrals: Operation[GetMyReferralsParams, models.UserReferralsResponse] = Operation(
+    id='getMyReferrals',
+    path='/user/referrals',
+    params=GetMyReferralsParams,
+    response=models.UserReferralsResponse,
+    parameters=(
+        Parameter('striptags', 'query', False, ('true', 'false'), None, True),
+        Parameter('limit', 'query', False, (), None, True),
+        Parameter('offset', 'query', False, (), None, True),
+        Parameter('timestamp', 'query', False, (), None, True),
+        Parameter('comment', 'query', False, (), None, True),
+    ),
+    access='minimal',
+    cache_ttl=None,
+    paginated=True,
+    summary='Get the players you referred',
+    stability='Unstable',
+    deprecated=False,
+    generic=False,
+    media_type='application/json',
+    item_field=('referrals',),
+    item_type=models.UserReferral,
+)
+
+
 class GetMyRefillsParams(RequestParams):
     timestamp: int | str | None = Field(default=None)
     comment: str | None = Field(default=None)
@@ -2434,7 +2531,7 @@ get_my_skills: Operation[GetMySkillsParams, models.UserSkillsResponse] = Operati
 
 class GetUsersSearchParams(RequestParams):
     name: str | None = Field(default=None)
-    filters: list[Literal['married', 'notMarried', 'traveling', 'notTraveling', 'inFaction', 'notInFaction', 'inCompany', 'notInCompany', 'inHospital', 'notInHospital', 'inJail', 'notInJail', 'inFederalJail', 'notInFederalJail', 'male', 'female', 'enby', 'lastActionNow', 'lastActionRecent', 'lastActionHourAgo', 'lastActionDayAgo', 'lastActionWeekAgo', 'lastActionMonthAgo', 'lastActionYearAgo'] | Annotated[str, Field(pattern='^(level|daysOld|offences):(=|!=|<|<=|>=|>|Equal|NotEqual|Less|LessOrEqual|GreaterOrEqual|Greater):\\d+$')] | Annotated[str, Field(pattern='^factions:\\d+(;\\d+)*$')]] | None = Field(default=None)
+    filters: list[Literal['married', 'notMarried', 'traveling', 'notTraveling', 'inFaction', 'notInFaction', 'inCompany', 'notInCompany', 'inHospital', 'notInHospital', 'inJail', 'notInJail', 'inFederalJail', 'notInFederalJail', 'isOkay', 'notIsOkay', 'male', 'female', 'enby', 'lastActionNow', 'lastActionRecent', 'lastActionHourAgo', 'lastActionDayAgo', 'lastActionWeekAgo', 'lastActionMonthAgo', 'lastActionYearAgo'] | Annotated[str, Field(pattern='^(level|daysOld|offences):(=|!=|<|<=|>=|>|Equal|NotEqual|Less|LessOrEqual|GreaterOrEqual|Greater):\\d+$')] | Annotated[str, Field(pattern='^factions:\\d+(;\\d+)*$')]] | None = Field(default=None)
     offset: Annotated[int, Field(ge=0)] | None = Field(default=None)
     sort: Literal['DESC', 'ASC'] | None = Field(default=None)
     cursor: str | None = Field(default=None)
@@ -2786,7 +2883,7 @@ class GetUserGenericParams(RequestParams):
     from_: int | None = Field(default=None, alias='from')
     to: int | None = Field(default=None)
     sort: Literal['DESC', 'ASC'] | None = Field(default=None)
-    cat: Literal['mostwanted', 'money', 'stats', 'references', 'friendorfoe', 'companyfinancials', 'truelevel', 'stockanalysis', 'anonymousbounties', 'investment'] | models.ReportTypeEnum | Literal['Friends', 'Enemies', 'Targets'] | models.UserListEnum | Literal['all', 'popular', 'attacking', 'battle_stats', 'jobs', 'trading', 'jail', 'hospital', 'finishing_hits', 'communication', 'crimes', 'bounties', 'investments', 'items', 'travel', 'drugs', 'missions', 'racing', 'networth', 'other', 'itemmarketcustomers', 'itemmarketsales', 'itemmarketrevenue', 'itemmarketfees'] | models.PersonalStatsCategoryEnum | Literal['official', 'custom'] | models.RacingRaceTypeEnum | Literal['Collectible', 'Clothing', 'Other', 'Tool', 'Melee', 'Defensive', 'Material', 'Car', 'Primary', 'Secondary', 'Book', 'Special', 'Supply Pack', 'Temporary', 'Enhancer', 'Artifact', 'Flower', 'Booster', 'Medical', 'Candy', 'Jewelry', 'Alcohol', 'Plushie', 'Drug', 'Energy Drink'] | models.TornInventoryItemType | Literal['finished', 'ongoing'] | models.TradeCategoryEnum | None = Field(default=None)
+    cat: Literal['mostwanted', 'money', 'stats', 'references', 'friendorfoe', 'companyfinancials', 'truelevel', 'stockanalysis', 'anonymousbounties', 'investment'] | models.ReportTypeEnum | Literal['Friends', 'Enemies', 'Targets'] | models.UserListEnum | Literal['friends', 'enemies', 'targets', 'ignored', 'ignoredby'] | models.UserPlayerListsCategoryEnum | Literal['all', 'popular', 'attacking', 'battle_stats', 'jobs', 'trading', 'jail', 'hospital', 'finishing_hits', 'communication', 'crimes', 'bounties', 'investments', 'items', 'travel', 'drugs', 'missions', 'racing', 'networth', 'other', 'itemmarketcustomers', 'itemmarketsales', 'itemmarketrevenue', 'itemmarketfees'] | models.PersonalStatsCategoryEnum | Literal['official', 'custom'] | models.RacingRaceTypeEnum | Literal['Collectible', 'Clothing', 'Other', 'Tool', 'Melee', 'Defensive', 'Material', 'Car', 'Primary', 'Secondary', 'Book', 'Special', 'Supply Pack', 'Temporary', 'Enhancer', 'Artifact', 'Flower', 'Booster', 'Medical', 'Candy', 'Jewelry', 'Alcohol', 'Plushie', 'Drug', 'Energy Drink'] | models.TornInventoryItemType | Literal['finished', 'ongoing'] | models.TradeCategoryEnum | None = Field(default=None)
     stat: list[Literal['attackswon', 'attackslost', 'attacksdraw', 'attacksassisted', 'defendswon', 'defendslost', 'defendsstalemated', 'elo', 'yourunaway', 'theyrunaway', 'unarmoredwon', 'bestkillstreak', 'attackhits', 'attackmisses', 'attackdamage', 'bestdamage', 'onehitkills', 'attackcriticalhits', 'roundsfired', 'specialammoused', 'hollowammoused', 'tracerammoused', 'piercingammoused', 'incendiaryammoused', 'attacksstealthed', 'retals', 'moneymugged', 'largestmug', 'itemslooted', 'highestbeaten', 'respectforfaction', 'rankedwarhits', 'raidhits', 'territoryjoins', 'territoryclears', 'territorytime', 'jobpointsused', 'trainsreceived', 'marketitemsbought', 'auctionswon', 'auctionsells', 'itemssent', 'trades', 'cityitemsbought', 'pointsbought', 'pointssold', 'bazaarcustomers', 'bazaarsales', 'bazaarprofit', 'jailed', 'peoplebusted', 'failedbusts', 'peoplebought', 'peopleboughtspent', 'hospital', 'medicalitemsused', 'bloodwithdrawn', 'reviveskill', 'revives', 'revivesreceived', 'heavyhits', 'machinehits', 'riflehits', 'smghits', 'shotgunhits', 'pistolhits', 'temphits', 'piercinghits', 'slashinghits', 'clubbinghits', 'mechanicalhits', 'h2hhits', 'mailssent', 'friendmailssent', 'factionmailssent', 'companymailssent', 'spousemailssent', 'classifiedadsplaced', 'personalsplaced', 'criminaloffensesold', 'sellillegalgoods', 'theftold', 'autotheftcrime', 'drugdealscrime', 'computercrime', 'fraudold', 'murdercrime', 'othercrime', 'organizedcrimes', 'bountiesplaced', 'totalbountyspent', 'bountiescollected', 'totalbountyreward', 'bountiesreceived', 'receivedbountyvalue', 'cityfinds', 'dumpfinds', 'itemsdumped', 'booksread', 'boostersused', 'consumablesused', 'candyused', 'alcoholused', 'energydrinkused', 'statenhancersused', 'eastereggsfound', 'eastereggsused', 'virusescoded', 'traveltimes', 'timespenttraveling', 'itemsboughtabroad', 'attackswonabroad', 'defendslostabroad', 'argtravel', 'mextravel', 'uaetravel', 'hawtravel', 'japtravel', 'uktravel', 'satravel', 'switravel', 'chitravel', 'cantravel', 'caytravel', 'drugsused', 'overdosed', 'rehabs', 'rehabcost', 'cantaken', 'exttaken', 'kettaken', 'lsdtaken', 'opitaken', 'pcptaken', 'shrtaken', 'spetaken', 'victaken', 'xantaken', 'missionscompleted', 'contractscompleted', 'dukecontractscompleted', 'missioncreditsearned', 'racingskill', 'racingpointsearned', 'racesentered', 'raceswon', 'networth', 'timeplayed', 'activestreak', 'bestactivestreak', 'awards', 'refills', 'nerverefills', 'tokenrefills', 'meritsbought', 'daysbeendonator', 'criminaloffenses', 'vandalism', 'theft', 'counterfeiting', 'fraud', 'illicitservices', 'cybercrime', 'extortion', 'illegalproduction', 'currentkillstreak', 'strength', 'defense', 'speed', 'dexterity', 'totalstats', 'manuallabor', 'intelligence', 'endurance', 'totalworkingstats', 'moneyinvested', 'investedprofit', 'investamount', 'banktimeleft', 'stockprofits', 'stocklosses', 'stockfees', 'stocknetprofits', 'stockpayouts', 'networthwallet', 'networthvault', 'networthbank', 'networthcayman', 'networthpoints', 'networthitems', 'networthdisplaycase', 'networthbazaar', 'networthitemmarket', 'networthproperties', 'networthstockmarket', 'networthauctionhouse', 'networthbookie', 'networthcompany', 'networthenlistedcars', 'networthpiggybank', 'networthpending', 'networthloan', 'networthunpaidfees', 'huntingskill', 'searchforcashskill', 'bootleggingskill', 'graffitiskill', 'shopliftingskill', 'pickpocketingskill', 'cardskimmingskill', 'burglaryskill', 'hustlingskill', 'disposalskill', 'crackingskill', 'forgeryskill', 'scammingskill', 'arsonskill'] | models.PersonalStatsStatName] | None = Field(default=None)
     filters: Literal['incoming', 'outgoing', 'ownedByUser', 'ownedBySpouse'] | None = Field(default=None)
     striptags: Literal['true', 'false'] | None = Field(default=None)
@@ -3546,14 +3643,15 @@ class GetMyFactionNewsParams(RequestParams):
     from_: int | None = Field(default=None, alias='from')
     cat: Literal['main', 'attack', 'armoryDeposit', 'armoryAction', 'territoryWar', 'rankedWar', 'territoryGain', 'chain', 'crime', 'membership', 'depositFunds', 'giveFunds'] | models.FactionNewsCategory
     timestamp: int | str | None = Field(default=None)
+    nanostamp: str | None = Field(default=None)
     comment: str | None = Field(default=None)
 
 
-get_my_faction_news: Operation[GetMyFactionNewsParams, models.NewsResponse] = Operation(
+get_my_faction_news: Operation[GetMyFactionNewsParams, models.FactionNewsResponse] = Operation(
     id='getMyFactionNews',
     path='/faction/news',
     params=GetMyFactionNewsParams,
-    response=models.NewsResponse,
+    response=models.FactionNewsResponse,
     parameters=(
         Parameter('striptags', 'query', False, ('true', 'false'), None, True),
         Parameter('limit', 'query', False, (), None, True),
@@ -3562,6 +3660,7 @@ get_my_faction_news: Operation[GetMyFactionNewsParams, models.NewsResponse] = Op
         Parameter('from', 'query', False, (), None, True),
         Parameter('cat', 'query', True, ('main', 'attack', 'armoryDeposit', 'armoryAction', 'territoryWar', 'rankedWar', 'territoryGain', 'chain', 'crime', 'membership', 'depositFunds', 'giveFunds'), None, True),
         Parameter('timestamp', 'query', False, (), None, True),
+        Parameter('nanostamp', 'query', False, (), None, True),
         Parameter('comment', 'query', False, (), None, True),
     ),
     access='minimal',
@@ -4714,6 +4813,37 @@ get_company_employees: Operation[GetCompanyEmployeesParams, models.CompanyEmploy
 )
 
 
+class GetMyCompanyIncomeChartParams(RequestParams):
+    cat: Literal['month', 'full'] | models.CompanyIncomeChartCategoryEnum | None = Field(default=None)
+    sort: Literal['DESC', 'ASC'] | None = Field(default=None)
+    timestamp: int | str | None = Field(default=None)
+    comment: str | None = Field(default=None)
+
+
+get_my_company_income_chart: Operation[GetMyCompanyIncomeChartParams, models.CompanyIncomeChartResponse] = Operation(
+    id='getMyCompanyIncomeChart',
+    path='/company/incomechart',
+    params=GetMyCompanyIncomeChartParams,
+    response=models.CompanyIncomeChartResponse,
+    parameters=(
+        Parameter('cat', 'query', False, ('month', 'full'), None, True),
+        Parameter('sort', 'query', False, ('DESC', 'ASC'), None, True),
+        Parameter('timestamp', 'query', False, (), None, True),
+        Parameter('comment', 'query', False, (), None, True),
+    ),
+    access='limited',
+    cache_ttl=None,
+    paginated=False,
+    summary="Get your company's income chart",
+    stability='Unstable',
+    deprecated=False,
+    generic=False,
+    media_type='application/json',
+    item_field=None,
+    item_type=None,
+)
+
+
 class GetMyCompanyNewsParams(RequestParams):
     striptags: Literal['true', 'false'] | None = Field(default=None)
     limit: Annotated[int, Field(ge=1, le=100)] | None = Field(default=None)
@@ -4995,7 +5125,7 @@ class GetCompanyGenericParams(RequestParams):
     selections: list[models.CompanySelectionName] | None = Field(default=None)
     id: models.CompanyId | None = Field(default=None)
     legacy: list[models.CompanySelectionName] | None = Field(default=None)
-    cat: Literal['main', 'funds', 'training', 'employees', 'all'] | models.CompanyNewsCategory | None = Field(default=None)
+    cat: Literal['main', 'funds', 'training', 'employees', 'all'] | models.CompanyNewsCategory | Literal['month', 'full'] | models.CompanyIncomeChartCategoryEnum | None = Field(default=None)
     limit: Annotated[int, Field(ge=1)] | None = Field(default=None)
     striptags: Literal['true', 'false'] | None = Field(default=None)
     offset: Annotated[int, Field(ge=0)] | None = Field(default=None)
@@ -6917,6 +7047,62 @@ get_torn_item_ammo: Operation[GetTornItemAmmoParams, models.TornItemAmmoResponse
 )
 
 
+class GetTornItemBonusesParams(RequestParams):
+    timestamp: int | str | None = Field(default=None)
+    comment: str | None = Field(default=None)
+
+
+get_torn_item_bonuses: Operation[GetTornItemBonusesParams, models.TornItemBonusesResponse] = Operation(
+    id='getTornItemBonuses',
+    path='/torn/itembonuses',
+    params=GetTornItemBonusesParams,
+    response=models.TornItemBonusesResponse,
+    parameters=(
+        Parameter('timestamp', 'query', False, (), None, True),
+        Parameter('comment', 'query', False, (), None, True),
+    ),
+    access='public',
+    cache_ttl=None,
+    paginated=False,
+    summary='Get information about weapon and armor bonuses',
+    stability='Unstable',
+    deprecated=False,
+    generic=False,
+    media_type='application/json',
+    item_field=None,
+    item_type=None,
+)
+
+
+class GetTornItemBonusesSpecificParams(RequestParams):
+    ids: list[models.ItemBonusId]
+    timestamp: int | str | None = Field(default=None)
+    comment: str | None = Field(default=None)
+
+
+get_torn_item_bonuses_specific: Operation[GetTornItemBonusesSpecificParams, models.TornItemBonusesResponse] = Operation(
+    id='getTornItemBonusesSpecific',
+    path='/torn/{ids}/itembonuses',
+    params=GetTornItemBonusesSpecificParams,
+    response=models.TornItemBonusesResponse,
+    parameters=(
+        Parameter('ids', 'path', True, (), 'simple', True),
+        Parameter('timestamp', 'query', False, (), None, True),
+        Parameter('comment', 'query', False, (), None, True),
+    ),
+    access='public',
+    cache_ttl=None,
+    paginated=False,
+    summary='Get information about specific weapon and armor bonuses',
+    stability='Unstable',
+    deprecated=False,
+    generic=False,
+    media_type='application/json',
+    item_field=None,
+    item_type=None,
+)
+
+
 class GetTornItemDetailsParams(RequestParams):
     ids: list[models.ItemUid]
     timestamp: int | str | None = Field(default=None)
@@ -7502,6 +7688,7 @@ get_torn_stocks: Operation[GetTornStocksParams, models.TornStocksResponse] = Ope
 
 class GetSpecificTornStockParams(RequestParams):
     stock_id: models.StockId = Field(alias='stockId')
+    cat: Literal['hour', 'day', 'week', 'month', 'year', 'full'] | models.TornStockChartCategoryEnum | None = Field(default=None)
     timestamp: int | str | None = Field(default=None)
     comment: str | None = Field(default=None)
 
@@ -7513,6 +7700,7 @@ get_specific_torn_stock: Operation[GetSpecificTornStockParams, models.TornStockD
     response=models.TornStockDetailedResponse,
     parameters=(
         Parameter('stockId', 'path', True, (), None, True),
+        Parameter('cat', 'query', False, ('hour', 'day', 'week', 'month', 'year', 'full'), None, True),
         Parameter('timestamp', 'query', False, (), None, True),
         Parameter('comment', 'query', False, (), None, True),
     ),
@@ -7654,7 +7842,7 @@ class GetTornGenericParams(RequestParams):
     to: int | None = Field(default=None)
     from_: int | None = Field(default=None, alias='from')
     sort: Literal['DESC', 'ASC'] | None = Field(default=None)
-    cat: Literal['respect', 'chains', 'rank'] | models.TornFactionHofCategory | Literal['level', 'busts', 'rank', 'traveltime', 'workstats', 'networth', 'revives', 'defends', 'offences', 'attacks', 'awards', 'racingwins', 'racingpoints', 'racingskill'] | models.TornHofCategory | Literal['All', 'Alcohol', 'Armor', 'Artifact', 'Book', 'Booster', 'Candy', 'Car', 'Clothing', 'Collectible', 'Defensive', 'Drug', 'Energy Drink', 'Enhancer', 'Flower', 'Jewelry', 'Material', 'Medical', 'Melee', 'Other', 'Plushie', 'Primary', 'Secondary', 'Special', 'Supply Pack', 'Temporary', 'Tool', 'Unused', 'Weapon'] | models.TornItemCategory | None = Field(default=None)
+    cat: Literal['respect', 'chains', 'rank'] | models.TornFactionHofCategory | Literal['level', 'busts', 'rank', 'traveltime', 'workstats', 'networth', 'revives', 'defends', 'offences', 'attacks', 'awards', 'racingwins', 'racingpoints', 'racingskill'] | models.TornHofCategory | Literal['All', 'Alcohol', 'Armor', 'Artifact', 'Book', 'Booster', 'Candy', 'Car', 'Clothing', 'Collectible', 'Defensive', 'Drug', 'Energy Drink', 'Enhancer', 'Flower', 'Jewelry', 'Material', 'Medical', 'Melee', 'Other', 'Plushie', 'Primary', 'Secondary', 'Special', 'Supply Pack', 'Temporary', 'Tool', 'Unused', 'Weapon'] | models.TornItemCategory | Literal['hour', 'day', 'week', 'month', 'year', 'full'] | models.TornStockChartCategoryEnum | None = Field(default=None)
     offset: Annotated[int, Field(ge=0)] | None = Field(default=None)
     timestamp: int | str | None = Field(default=None)
     comment: str | None = Field(default=None)
@@ -7702,6 +7890,7 @@ OPERATIONS: dict[str, Operation[RequestParams, object]] = {
     'getMyBasicInformation': get_my_basic_information,
     'getUserBasicInformation': get_user_basic_information,
     'getMyBattlestats': get_my_battlestats,
+    'getMyBloodType': get_my_blood_type,
     'getMyBounties': get_my_bounties,
     'getUserBounties': get_user_bounties,
     'getMyCalendarTime': get_my_calendar_time,
@@ -7760,6 +7949,7 @@ OPERATIONS: dict[str, Operation[RequestParams, object]] = {
     'getMyPerks': get_my_perks,
     'getMyPersonalStats': get_my_personal_stats,
     'getUserPersonalStats': get_user_personal_stats,
+    'getMyPlayerLists': get_my_player_lists,
     'getMyProfile': get_my_profile,
     'getUserProfile': get_user_profile,
     'getMyProperties': get_my_properties,
@@ -7768,6 +7958,7 @@ OPERATIONS: dict[str, Operation[RequestParams, object]] = {
     'getUserProperty': get_user_property,
     'getMyRaces': get_my_races,
     'getMyRacingRecords': get_my_racing_records,
+    'getMyReferrals': get_my_referrals,
     'getMyRefills': get_my_refills,
     'getMyReports': get_my_reports,
     'getMyRevives': get_my_revives,
@@ -7845,6 +8036,7 @@ OPERATIONS: dict[str, Operation[RequestParams, object]] = {
     'getMyCompanyApplications': get_my_company_applications,
     'getMyCompanyEmployees': get_my_company_employees,
     'getCompanyEmployees': get_company_employees,
+    'getMyCompanyIncomeChart': get_my_company_income_chart,
     'getMyCompanyNews': get_my_company_news,
     'getCompaniesList': get_companies_list,
     'getMyCompanyProfile': get_my_company_profile,
@@ -7916,6 +8108,8 @@ OPERATIONS: dict[str, Operation[RequestParams, object]] = {
     'getTornHonorsSpecific': get_torn_honors_specific,
     'getTornHoF': get_torn_ho_f,
     'getTornItemAmmo': get_torn_item_ammo,
+    'getTornItemBonuses': get_torn_item_bonuses,
+    'getTornItemBonusesSpecific': get_torn_item_bonuses_specific,
     'getTornItemDetails': get_torn_item_details,
     'getTornItemMods': get_torn_item_mods,
     'getTornItemStats': get_torn_item_stats,

@@ -2,23 +2,23 @@
 
 Typed sync and async Python clients for the official [Torn API](https://www.torn.com/swagger.php), with key rotation, rate limiting, batching and pagination built in.
 
-Supports Torn API v2 **6.24.1**, plus the v1 selections that v2 does not serve yet: **250 exact operations**, **786 component schemas**, **215 selection helpers**, **72 paginated operations** and **3 CSV operations**. Python 3.10 to 3.14. Fully typed (ships `py.typed`; the package itself is checked with `mypy --strict`).
+Supports Torn API v2 **6.28.0**, plus the v1 selections that v2 does not serve yet: **256 exact operations**, **806 component schemas**, **220 selection helpers**, **74 paginated operations** and **3 CSV operations**. Python 3.10 to 3.14. Fully typed (ships `py.typed`; the package itself is checked with `mypy --strict`).
 
 ## Install
 
 The package is not on PyPI yet. Install the tagged release from GitHub:
 
 ```sh
-pip install "torn-python-sdk @ git+https://github.com/swervelord/Torn-Python-SDK@v1.1.0"
+pip install "torn-python-sdk @ git+https://github.com/swervelord/Torn-Python-SDK@v1.2.0"
 ```
 
 With uv:
 
 ```sh
-uv add "torn-python-sdk @ git+https://github.com/swervelord/Torn-Python-SDK@v1.1.0"
+uv add "torn-python-sdk @ git+https://github.com/swervelord/Torn-Python-SDK@v1.2.0"
 ```
 
-In a `requirements.txt`, or in the `dependencies` list of a `pyproject.toml`, use the same string: `torn-python-sdk @ git+https://github.com/swervelord/Torn-Python-SDK@v1.1.0`. The distribution is called `torn-python-sdk`; you import `torn_sdk`. Runtime dependencies are `httpx`, `pydantic` 2 and `typing-extensions`.
+In a `requirements.txt`, or in the `dependencies` list of a `pyproject.toml`, use the same string: `torn-python-sdk @ git+https://github.com/swervelord/Torn-Python-SDK@v1.2.0`. The distribution is called `torn-python-sdk`; you import `torn_sdk`. Runtime dependencies are `httpx`, `pydantic` 2 and `typing-extensions`.
 
 ## Quickstart
 
@@ -368,7 +368,7 @@ print(f"Daily reset in {ms_until_tct_midnight() // 60000} minutes")
 
 ## Versioning
 
-The SDK follows semantic versioning. `torn_sdk.__version__` (also exported as `SDK_VERSION`) is sent in the default `User-Agent: Torn-Python-SDK/1.1.0`. `SPEC_VERSION` and `SPEC_SHA256` identify the Torn OpenAPI document the SDK was generated from. Everything is generated ahead of time and shipped in the package; nothing is read or downloaded at runtime. When Torn publishes a new API version, a new SDK release regenerates the models. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+The SDK follows semantic versioning. `torn_sdk.__version__` (also exported as `SDK_VERSION`) is sent in the default `User-Agent: Torn-Python-SDK/1.2.0`. `SPEC_VERSION` and `SPEC_SHA256` identify the Torn OpenAPI document the SDK was generated from. Everything is generated ahead of time and shipped in the package; nothing is read or downloaded at runtime. When Torn publishes a new API version, a new SDK release regenerates the models. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Regenerating from a new Torn API spec
 

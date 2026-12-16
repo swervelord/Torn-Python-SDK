@@ -270,6 +270,16 @@ class ExactCalls(ABC):
     ) -> models.UserBattleStatsResponse:
         return self.exact(operations.get_my_battlestats, params, query=query, options=options, strict=strict)
 
+    def get_my_blood_type(
+        self,
+        params: operations.GetMyBloodTypeParams | None = None,
+        *,
+        query: Query | None = None,
+        options: RequestOptions | None = None,
+        strict: bool | None = None,
+    ) -> models.UserBloodTypeResponse:
+        return self.exact(operations.get_my_blood_type, params, query=query, options=options, strict=strict)
+
     def get_my_bounties(
         self,
         params: operations.GetMyBountiesParams | None = None,
@@ -1150,6 +1160,41 @@ class ExactCalls(ABC):
     ) -> models.UserPersonalStatsResponse:
         return self.exact(operations.get_user_personal_stats, params, query=query, options=options, strict=strict)
 
+    def get_my_player_lists(
+        self,
+        params: operations.GetMyPlayerListsParams,
+        *,
+        query: Query | None = None,
+        options: RequestOptions | None = None,
+        strict: bool | None = None,
+    ) -> models.UserPlayerListsResponse:
+        return self.exact(operations.get_my_player_lists, params, query=query, options=options, strict=strict)
+
+    def get_my_player_lists_pages(
+        self,
+        params: operations.GetMyPlayerListsParams,
+        *,
+        query: Query | None = None,
+        options: RequestOptions | None = None,
+        strict: bool | None = None,
+        backwards: bool = False,
+        max_pages: int | None = None,
+    ) -> Iterator[models.UserPlayerListsResponse]:
+        return self.exact_pages(operations.get_my_player_lists, params, query=query, options=options, strict=strict, backwards=backwards, max_pages=max_pages)
+
+    def get_my_player_lists_items(
+        self,
+        params: operations.GetMyPlayerListsParams,
+        *,
+        query: Query | None = None,
+        options: RequestOptions | None = None,
+        strict: bool | None = None,
+        backwards: bool = False,
+        max_pages: int | None = None,
+        limit: int | None = None,
+    ) -> Iterator[models.UserPlayerList]:
+        return cast('Iterator[models.UserPlayerList]', self.exact_items(operations.get_my_player_lists, params, query=query, options=options, strict=strict, backwards=backwards, max_pages=max_pages, limit=limit))
+
     def get_my_profile(
         self,
         params: operations.GetMyProfileParams | None = None,
@@ -1304,6 +1349,41 @@ class ExactCalls(ABC):
         strict: bool | None = None,
     ) -> models.UserRacingRecordsResponse:
         return self.exact(operations.get_my_racing_records, params, query=query, options=options, strict=strict)
+
+    def get_my_referrals(
+        self,
+        params: operations.GetMyReferralsParams | None = None,
+        *,
+        query: Query | None = None,
+        options: RequestOptions | None = None,
+        strict: bool | None = None,
+    ) -> models.UserReferralsResponse:
+        return self.exact(operations.get_my_referrals, params, query=query, options=options, strict=strict)
+
+    def get_my_referrals_pages(
+        self,
+        params: operations.GetMyReferralsParams | None = None,
+        *,
+        query: Query | None = None,
+        options: RequestOptions | None = None,
+        strict: bool | None = None,
+        backwards: bool = False,
+        max_pages: int | None = None,
+    ) -> Iterator[models.UserReferralsResponse]:
+        return self.exact_pages(operations.get_my_referrals, params, query=query, options=options, strict=strict, backwards=backwards, max_pages=max_pages)
+
+    def get_my_referrals_items(
+        self,
+        params: operations.GetMyReferralsParams | None = None,
+        *,
+        query: Query | None = None,
+        options: RequestOptions | None = None,
+        strict: bool | None = None,
+        backwards: bool = False,
+        max_pages: int | None = None,
+        limit: int | None = None,
+    ) -> Iterator[models.UserReferral]:
+        return cast('Iterator[models.UserReferral]', self.exact_items(operations.get_my_referrals, params, query=query, options=options, strict=strict, backwards=backwards, max_pages=max_pages, limit=limit))
 
     def get_my_refills(
         self,
@@ -2009,7 +2089,7 @@ class ExactCalls(ABC):
         query: Query | None = None,
         options: RequestOptions | None = None,
         strict: bool | None = None,
-    ) -> models.NewsResponse:
+    ) -> models.FactionNewsResponse:
         return self.exact(operations.get_my_faction_news, params, query=query, options=options, strict=strict)
 
     def get_my_faction_news_pages(
@@ -2021,7 +2101,7 @@ class ExactCalls(ABC):
         strict: bool | None = None,
         backwards: bool = False,
         max_pages: int | None = None,
-    ) -> Iterator[models.NewsResponse]:
+    ) -> Iterator[models.FactionNewsResponse]:
         return self.exact_pages(operations.get_my_faction_news, params, query=query, options=options, strict=strict, backwards=backwards, max_pages=max_pages)
 
     def get_my_faction_news_items(
@@ -2723,6 +2803,16 @@ class ExactCalls(ABC):
         strict: bool | None = None,
     ) -> models.CompanyEmployeesResponseBasic:
         return self.exact(operations.get_company_employees, params, query=query, options=options, strict=strict)
+
+    def get_my_company_income_chart(
+        self,
+        params: operations.GetMyCompanyIncomeChartParams | None = None,
+        *,
+        query: Query | None = None,
+        options: RequestOptions | None = None,
+        strict: bool | None = None,
+    ) -> models.CompanyIncomeChartResponse:
+        return self.exact(operations.get_my_company_income_chart, params, query=query, options=options, strict=strict)
 
     def get_my_company_news(
         self,
@@ -3982,6 +4072,26 @@ class ExactCalls(ABC):
     ) -> models.TornItemAmmoResponse:
         return self.exact(operations.get_torn_item_ammo, params, query=query, options=options, strict=strict)
 
+    def get_torn_item_bonuses(
+        self,
+        params: operations.GetTornItemBonusesParams | None = None,
+        *,
+        query: Query | None = None,
+        options: RequestOptions | None = None,
+        strict: bool | None = None,
+    ) -> models.TornItemBonusesResponse:
+        return self.exact(operations.get_torn_item_bonuses, params, query=query, options=options, strict=strict)
+
+    def get_torn_item_bonuses_specific(
+        self,
+        params: operations.GetTornItemBonusesSpecificParams,
+        *,
+        query: Query | None = None,
+        options: RequestOptions | None = None,
+        strict: bool | None = None,
+    ) -> models.TornItemBonusesResponse:
+        return self.exact(operations.get_torn_item_bonuses_specific, params, query=query, options=options, strict=strict)
+
     def get_torn_item_details(
         self,
         params: operations.GetTornItemDetailsParams,
@@ -4542,6 +4652,16 @@ class AsyncExactCalls(ABC):
         strict: bool | None = None,
     ) -> models.UserBattleStatsResponse:
         return await self.exact(operations.get_my_battlestats, params, query=query, options=options, strict=strict)
+
+    async def get_my_blood_type(
+        self,
+        params: operations.GetMyBloodTypeParams | None = None,
+        *,
+        query: Query | None = None,
+        options: RequestOptions | None = None,
+        strict: bool | None = None,
+    ) -> models.UserBloodTypeResponse:
+        return await self.exact(operations.get_my_blood_type, params, query=query, options=options, strict=strict)
 
     async def get_my_bounties(
         self,
@@ -5423,6 +5543,41 @@ class AsyncExactCalls(ABC):
     ) -> models.UserPersonalStatsResponse:
         return await self.exact(operations.get_user_personal_stats, params, query=query, options=options, strict=strict)
 
+    async def get_my_player_lists(
+        self,
+        params: operations.GetMyPlayerListsParams,
+        *,
+        query: Query | None = None,
+        options: RequestOptions | None = None,
+        strict: bool | None = None,
+    ) -> models.UserPlayerListsResponse:
+        return await self.exact(operations.get_my_player_lists, params, query=query, options=options, strict=strict)
+
+    def get_my_player_lists_pages(
+        self,
+        params: operations.GetMyPlayerListsParams,
+        *,
+        query: Query | None = None,
+        options: RequestOptions | None = None,
+        strict: bool | None = None,
+        backwards: bool = False,
+        max_pages: int | None = None,
+    ) -> AsyncIterator[models.UserPlayerListsResponse]:
+        return self.exact_pages(operations.get_my_player_lists, params, query=query, options=options, strict=strict, backwards=backwards, max_pages=max_pages)
+
+    def get_my_player_lists_items(
+        self,
+        params: operations.GetMyPlayerListsParams,
+        *,
+        query: Query | None = None,
+        options: RequestOptions | None = None,
+        strict: bool | None = None,
+        backwards: bool = False,
+        max_pages: int | None = None,
+        limit: int | None = None,
+    ) -> AsyncIterator[models.UserPlayerList]:
+        return cast('AsyncIterator[models.UserPlayerList]', self.exact_items(operations.get_my_player_lists, params, query=query, options=options, strict=strict, backwards=backwards, max_pages=max_pages, limit=limit))
+
     async def get_my_profile(
         self,
         params: operations.GetMyProfileParams | None = None,
@@ -5577,6 +5732,41 @@ class AsyncExactCalls(ABC):
         strict: bool | None = None,
     ) -> models.UserRacingRecordsResponse:
         return await self.exact(operations.get_my_racing_records, params, query=query, options=options, strict=strict)
+
+    async def get_my_referrals(
+        self,
+        params: operations.GetMyReferralsParams | None = None,
+        *,
+        query: Query | None = None,
+        options: RequestOptions | None = None,
+        strict: bool | None = None,
+    ) -> models.UserReferralsResponse:
+        return await self.exact(operations.get_my_referrals, params, query=query, options=options, strict=strict)
+
+    def get_my_referrals_pages(
+        self,
+        params: operations.GetMyReferralsParams | None = None,
+        *,
+        query: Query | None = None,
+        options: RequestOptions | None = None,
+        strict: bool | None = None,
+        backwards: bool = False,
+        max_pages: int | None = None,
+    ) -> AsyncIterator[models.UserReferralsResponse]:
+        return self.exact_pages(operations.get_my_referrals, params, query=query, options=options, strict=strict, backwards=backwards, max_pages=max_pages)
+
+    def get_my_referrals_items(
+        self,
+        params: operations.GetMyReferralsParams | None = None,
+        *,
+        query: Query | None = None,
+        options: RequestOptions | None = None,
+        strict: bool | None = None,
+        backwards: bool = False,
+        max_pages: int | None = None,
+        limit: int | None = None,
+    ) -> AsyncIterator[models.UserReferral]:
+        return cast('AsyncIterator[models.UserReferral]', self.exact_items(operations.get_my_referrals, params, query=query, options=options, strict=strict, backwards=backwards, max_pages=max_pages, limit=limit))
 
     async def get_my_refills(
         self,
@@ -6282,7 +6472,7 @@ class AsyncExactCalls(ABC):
         query: Query | None = None,
         options: RequestOptions | None = None,
         strict: bool | None = None,
-    ) -> models.NewsResponse:
+    ) -> models.FactionNewsResponse:
         return await self.exact(operations.get_my_faction_news, params, query=query, options=options, strict=strict)
 
     def get_my_faction_news_pages(
@@ -6294,7 +6484,7 @@ class AsyncExactCalls(ABC):
         strict: bool | None = None,
         backwards: bool = False,
         max_pages: int | None = None,
-    ) -> AsyncIterator[models.NewsResponse]:
+    ) -> AsyncIterator[models.FactionNewsResponse]:
         return self.exact_pages(operations.get_my_faction_news, params, query=query, options=options, strict=strict, backwards=backwards, max_pages=max_pages)
 
     def get_my_faction_news_items(
@@ -6996,6 +7186,16 @@ class AsyncExactCalls(ABC):
         strict: bool | None = None,
     ) -> models.CompanyEmployeesResponseBasic:
         return await self.exact(operations.get_company_employees, params, query=query, options=options, strict=strict)
+
+    async def get_my_company_income_chart(
+        self,
+        params: operations.GetMyCompanyIncomeChartParams | None = None,
+        *,
+        query: Query | None = None,
+        options: RequestOptions | None = None,
+        strict: bool | None = None,
+    ) -> models.CompanyIncomeChartResponse:
+        return await self.exact(operations.get_my_company_income_chart, params, query=query, options=options, strict=strict)
 
     async def get_my_company_news(
         self,
@@ -8254,6 +8454,26 @@ class AsyncExactCalls(ABC):
         strict: bool | None = None,
     ) -> models.TornItemAmmoResponse:
         return await self.exact(operations.get_torn_item_ammo, params, query=query, options=options, strict=strict)
+
+    async def get_torn_item_bonuses(
+        self,
+        params: operations.GetTornItemBonusesParams | None = None,
+        *,
+        query: Query | None = None,
+        options: RequestOptions | None = None,
+        strict: bool | None = None,
+    ) -> models.TornItemBonusesResponse:
+        return await self.exact(operations.get_torn_item_bonuses, params, query=query, options=options, strict=strict)
+
+    async def get_torn_item_bonuses_specific(
+        self,
+        params: operations.GetTornItemBonusesSpecificParams,
+        *,
+        query: Query | None = None,
+        options: RequestOptions | None = None,
+        strict: bool | None = None,
+    ) -> models.TornItemBonusesResponse:
+        return await self.exact(operations.get_torn_item_bonuses_specific, params, query=query, options=options, strict=strict)
 
     async def get_torn_item_details(
         self,

@@ -2,12 +2,12 @@
   "source_url": "https://www.torn.com/swagger/openapi.json",
   "snapshots": [
     {
-      "version": "6.24.1",
-      "file": "spec/openapi-6.24.1.json",
-      "sha256": "52bf2ba3d46a1dc569e2f5779fc31f1b719cd5d88f1ef980476eff79606623f8",
-      "retrieved_date": "2026-12-12",
-      "operations": 250,
-      "schemas": 786
+      "version": "6.28.0",
+      "file": "spec/openapi-6.28.0.json",
+      "sha256": "10e10a56753a0ebc6472d6c145be1dca5b419100f28ab125b26bf851a13827a3",
+      "retrieved_date": "2026-12-15",
+      "operations": 256,
+      "schemas": 806
     }
   ]
 }

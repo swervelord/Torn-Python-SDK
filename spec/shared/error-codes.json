@@ -1,6 +1,6 @@
 {
   "$comment": "Torn API error codes with their retry, failover and key-disabling policy.",
-  "spec_version": "6.24.1",
+  "spec_version": "6.28.0",
   "retry": {
     "max_attempts": 4,
     "base_delay_ms": 500,

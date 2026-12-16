@@ -8,6 +8,7 @@ ID_DOMAINS = {
     ('market', 'itemhistory'): ('itemId', 'id', False),
     ('market', 'itemmarket'): ('itemId', 'id', False),
     ('torn', 'honors'): ('honorIds', 'ids', False),
+    ('torn', 'itembonuses'): ('itemBonusIds', 'ids', False),
     ('torn', 'itemdetails'): ('itemIds', 'ids', False),
     ('torn', 'items'): ('itemIds', 'ids', False),
     ('torn', 'itemstats'): ('itemIds', 'ids', False),

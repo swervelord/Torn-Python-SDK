@@ -85,6 +85,29 @@
     },
     {
       "resource": "company",
+      "name": "incomechart",
+      "generic": true,
+      "standalone": false,
+      "legacy": false,
+      "csv": false,
+      "endpoints": [
+        {
+          "id": "getMyCompanyIncomeChart",
+          "path": "/company/incomechart",
+          "parameters": [
+            "cat",
+            "comment",
+            "key",
+            "sort",
+            "timestamp"
+          ],
+          "required": null,
+          "schema": "CompanyIncomeChartResponse"
+        }
+      ]
+    },
+    {
+      "resource": "company",
       "name": "lookup",
       "generic": true,
       "standalone": false,
@@ -821,13 +844,14 @@
             "from",
             "key",
             "limit",
+            "nanostamp",
             "sort",
             "striptags",
             "timestamp",
             "to"
           ],
           "required": null,
-          "schema": "NewsResponse"
+          "schema": "FactionNewsResponse"
         }
       ]
     },
@@ -2761,6 +2785,40 @@
     },
     {
       "resource": "torn",
+      "name": "itembonuses",
+      "generic": true,
+      "standalone": false,
+      "legacy": false,
+      "csv": false,
+      "endpoints": [
+        {
+          "id": "getTornItemBonuses",
+          "path": "/torn/itembonuses",
+          "parameters": [
+            "comment",
+            "key",
+            "timestamp"
+          ],
+          "required": null,
+          "schema": "TornItemBonusesResponse"
+        },
+        {
+          "id": "getTornItemBonusesSpecific",
+          "path": "/torn/{ids}/itembonuses",
+          "parameters": [
+            "comment",
+            "key",
+            "timestamp"
+          ],
+          "required": [
+            "ids"
+          ],
+          "schema": "TornItemBonusesResponse"
+        }
+      ]
+    },
+    {
+      "resource": "torn",
       "name": "itemdetails",
       "generic": true,
       "standalone": false,
@@ -3224,6 +3282,7 @@
           "id": "getSpecificTornStock",
           "path": "/torn/{stockId}/stocks",
           "parameters": [
+            "cat",
             "comment",
             "key",
             "timestamp"
@@ -3504,6 +3563,27 @@
           ],
           "required": null,
           "schema": "UserBazaarResponse"
+        }
+      ]
+    },
+    {
+      "resource": "user",
+      "name": "bloodtype",
+      "generic": true,
+      "standalone": false,
+      "legacy": false,
+      "csv": false,
+      "endpoints": [
+        {
+          "id": "getMyBloodType",
+          "path": "/user/bloodtype",
+          "parameters": [
+            "comment",
+            "key",
+            "timestamp"
+          ],
+          "required": null,
+          "schema": "UserBloodTypeResponse"
         }
       ]
     },
@@ -4703,6 +4783,32 @@
     },
     {
       "resource": "user",
+      "name": "playerlists",
+      "generic": true,
+      "standalone": false,
+      "legacy": false,
+      "csv": false,
+      "endpoints": [
+        {
+          "id": "getMyPlayerLists",
+          "path": "/user/playerlists",
+          "parameters": [
+            "cat",
+            "comment",
+            "key",
+            "limit",
+            "offset",
+            "sort",
+            "striptags",
+            "timestamp"
+          ],
+          "required": null,
+          "schema": "UserPlayerListsResponse"
+        }
+      ]
+    },
+    {
+      "resource": "user",
       "name": "profile",
       "generic": true,
       "standalone": false,
@@ -4855,6 +4961,30 @@
           ],
           "required": null,
           "schema": "UserRacingRecordsResponse"
+        }
+      ]
+    },
+    {
+      "resource": "user",
+      "name": "referrals",
+      "generic": true,
+      "standalone": false,
+      "legacy": false,
+      "csv": false,
+      "endpoints": [
+        {
+          "id": "getMyReferrals",
+          "path": "/user/referrals",
+          "parameters": [
+            "comment",
+            "key",
+            "limit",
+            "offset",
+            "striptags",
+            "timestamp"
+          ],
+          "required": null,
+          "schema": "UserReferralsResponse"
         }
       ]
     },
@@ -5227,9 +5357,9 @@
     }
   ],
   "derivation": "Selection enums plus exact endpoint path tails; generic support requires response schema membership in generic anyOf. Standalone from endpoint description. CSV from content type. Legacy only for enum selections without exact v2 endpoint.",
-  "raw_helpers": 212,
+  "raw_helpers": 217,
   "source": "https://www.torn.com/swagger/openapi.json",
-  "typed_helpers": 217,
+  "typed_helpers": 222,
   "v1_catalog": [
     {
       "resource": "company",
@@ -6153,5 +6283,5 @@
     }
   ],
   "v1_evidence": "Maintained SDK compatibility selection inventory. Current official schema descriptions corroborate legacy-only names and fallback notes; current v2 path/enum membership corroborates migrated names. A complete authenticated v1 specification is unavailable, so catalog membership is a compatibility routing promise, not authoritative validation of every v1 payload schema. Resources without explicit entries never receive automatic v1 fallback.",
-  "version": "6.24.1"
+  "version": "6.28.0"
 }

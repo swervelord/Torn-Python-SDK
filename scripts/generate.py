@@ -115,7 +115,9 @@ def enum_source(name: str, values: list[str | int]) -> str:
     existing: set[str] = set()
     members = []
     for value in values:
-        candidate = (snake(str(value)) or "EMPTY").upper()
+        # Spell out a trailing sign, so "A+" and "A-" become A_PLUS and A_MINUS.
+        text = re.sub(r"-$", " minus", re.sub(r"\+$", " plus", str(value)))
+        candidate = (snake(text) or "EMPTY").upper()
         if candidate[0].isdigit() or candidate in {"NAME", "VALUE"}:
             candidate = f"VALUE_{candidate}"
         suffix = 2

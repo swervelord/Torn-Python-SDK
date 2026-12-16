@@ -55,6 +55,20 @@ class CompanySelections:
         csv=False,
     )
 
+    incomechart: Selection[models.CompanyIncomeChartResponse] = Selection(
+        resource='company', name='incomechart',
+        response=models.CompanyIncomeChartResponse,
+        legacy_response=None,
+        access='limited',
+        endpoints=(
+            Endpoint('getMyCompanyIncomeChart', '/company/incomechart', ('cat', 'comment', 'sort', 'timestamp'), (), 'CompanyIncomeChartResponse'),
+        ),
+        generic=True,
+        standalone=False,
+        legacy=False,
+        csv=False,
+    )
+
     lookup: Selection[models.CompanyLookupResponse] = Selection(
         resource='company', name='lookup',
         response=models.CompanyLookupResponse,
@@ -495,13 +509,13 @@ class FactionSelections:
         csv=False,
     )
 
-    news: Selection[models.NewsResponse] = Selection(
+    news: Selection[models.FactionNewsResponse] = Selection(
         resource='faction', name='news',
-        response=models.NewsResponse,
+        response=models.FactionNewsResponse,
         legacy_response=None,
         access='minimal',
         endpoints=(
-            Endpoint('getMyFactionNews', '/faction/news', ('cat', 'comment', 'from', 'limit', 'sort', 'striptags', 'timestamp', 'to'), (), 'NewsResponse'),
+            Endpoint('getMyFactionNews', '/faction/news', ('cat', 'comment', 'from', 'limit', 'nanostamp', 'sort', 'striptags', 'timestamp', 'to'), (), 'FactionNewsResponse'),
         ),
         generic=True,
         standalone=False,
@@ -1771,6 +1785,21 @@ class TornSelections:
         csv=False,
     )
 
+    itembonuses: Selection[models.TornItemBonusesResponse] = Selection(
+        resource='torn', name='itembonuses',
+        response=models.TornItemBonusesResponse,
+        legacy_response=None,
+        access='public',
+        endpoints=(
+            Endpoint('getTornItemBonuses', '/torn/itembonuses', ('comment', 'timestamp'), (), 'TornItemBonusesResponse'),
+            Endpoint('getTornItemBonusesSpecific', '/torn/{ids}/itembonuses', ('comment', 'timestamp'), ('ids',), 'TornItemBonusesResponse'),
+        ),
+        generic=True,
+        standalone=False,
+        legacy=False,
+        csv=False,
+    )
+
     itemdetails: Selection[models.TornItemDetailsResponse] = Selection(
         resource='torn', name='itemdetails',
         response=models.TornItemDetailsResponse,
@@ -2059,7 +2088,7 @@ class TornSelections:
         access='public',
         endpoints=(
             Endpoint('getTornStocks', '/torn/stocks', ('comment', 'timestamp'), (), 'TornStocksResponse'),
-            Endpoint('getSpecificTornStock', '/torn/{stockId}/stocks', ('comment', 'timestamp'), ('stockId',), 'TornStockDetailedResponse'),
+            Endpoint('getSpecificTornStock', '/torn/{stockId}/stocks', ('cat', 'comment', 'timestamp'), ('stockId',), 'TornStockDetailedResponse'),
         ),
         generic=True,
         standalone=False,
@@ -2350,6 +2379,20 @@ class UserSelections:
         access='limited',
         endpoints=(
             Endpoint('getMyBazaar', '/user/bazaar', ('cat', 'comment', 'limit', 'offset', 'sort', 'timestamp'), (), 'UserBazaarResponse'),
+        ),
+        generic=True,
+        standalone=False,
+        legacy=False,
+        csv=False,
+    )
+
+    bloodtype: Selection[models.UserBloodTypeResponse] = Selection(
+        resource='user', name='bloodtype',
+        response=models.UserBloodTypeResponse,
+        legacy_response=None,
+        access='minimal',
+        endpoints=(
+            Endpoint('getMyBloodType', '/user/bloodtype', ('comment', 'timestamp'), (), 'UserBloodTypeResponse'),
         ),
         generic=True,
         standalone=False,
@@ -3014,6 +3057,20 @@ class UserSelections:
         csv=False,
     )
 
+    playerlists: Selection[models.UserPlayerListsResponse] = Selection(
+        resource='user', name='playerlists',
+        response=models.UserPlayerListsResponse,
+        legacy_response=None,
+        access='limited',
+        endpoints=(
+            Endpoint('getMyPlayerLists', '/user/playerlists', ('cat', 'comment', 'limit', 'offset', 'sort', 'striptags', 'timestamp'), (), 'UserPlayerListsResponse'),
+        ),
+        generic=True,
+        standalone=False,
+        legacy=False,
+        csv=False,
+    )
+
     profile: Selection[models.UserProfileResponse] = Selection(
         resource='user', name='profile',
         response=models.UserProfileResponse,
@@ -3080,6 +3137,20 @@ class UserSelections:
         access='minimal',
         endpoints=(
             Endpoint('getMyRacingRecords', '/user/racingrecords', ('comment', 'timestamp'), (), 'UserRacingRecordsResponse'),
+        ),
+        generic=True,
+        standalone=False,
+        legacy=False,
+        csv=False,
+    )
+
+    referrals: Selection[models.UserReferralsResponse] = Selection(
+        resource='user', name='referrals',
+        response=models.UserReferralsResponse,
+        legacy_response=None,
+        access='minimal',
+        endpoints=(
+            Endpoint('getMyReferrals', '/user/referrals', ('comment', 'limit', 'offset', 'striptags', 'timestamp'), (), 'UserReferralsResponse'),
         ),
         generic=True,
         standalone=False,
@@ -3321,6 +3392,7 @@ SELECTIONS: dict[tuple[str, str], Selection[object]] = {
     ('company', 'applications'): company.applications,
     ('company', 'companies'): company.companies,
     ('company', 'employees'): company.employees,
+    ('company', 'incomechart'): company.incomechart,
     ('company', 'lookup'): company.lookup,
     ('company', 'news'): company.news,
     ('company', 'profile'): company.profile,
@@ -3442,6 +3514,7 @@ SELECTIONS: dict[tuple[str, str], Selection[object]] = {
     ('torn', 'hof'): torn.hof,
     ('torn', 'honors'): torn.honors,
     ('torn', 'itemammo'): torn.itemammo,
+    ('torn', 'itembonuses'): torn.itembonuses,
     ('torn', 'itemdetails'): torn.itemdetails,
     ('torn', 'itemmods'): torn.itemmods,
     ('torn', 'items'): torn.items,
@@ -3484,6 +3557,7 @@ SELECTIONS: dict[tuple[str, str], Selection[object]] = {
     ('user', 'basic'): user.basic,
     ('user', 'battlestats'): user.battlestats,
     ('user', 'bazaar'): user.bazaar,
+    ('user', 'bloodtype'): user.bloodtype,
     ('user', 'bounties'): user.bounties,
     ('user', 'calendar'): user.calendar,
     ('user', 'casino'): user.casino,
@@ -3530,11 +3604,13 @@ SELECTIONS: dict[tuple[str, str], Selection[object]] = {
     ('user', 'organizedcrimes'): user.organizedcrimes,
     ('user', 'perks'): user.perks,
     ('user', 'personalstats'): user.personalstats,
+    ('user', 'playerlists'): user.playerlists,
     ('user', 'profile'): user.profile,
     ('user', 'properties'): user.properties,
     ('user', 'property'): user.property,
     ('user', 'races'): user.races,
     ('user', 'racingrecords'): user.racingrecords,
+    ('user', 'referrals'): user.referrals,
     ('user', 'refills'): user.refills,
     ('user', 'reports'): user.reports,
     ('user', 'revives'): user.revives,

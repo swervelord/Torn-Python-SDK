@@ -54,21 +54,21 @@ def _script(name: str) -> ModuleType:
         sys.path.remove(str(ROOT / "scripts"))
 
 
-def test_pinned_spec_is_6_24_1_with_its_published_digest() -> None:
+def test_pinned_spec_is_6_28_0_with_its_published_digest() -> None:
     provenance = json.loads((SPEC / "provenance.json").read_bytes())
     current = provenance["snapshots"][0]
-    assert SPEC_VERSION == current["version"] == "6.24.1"
-    digest = "52bf2ba3d46a1dc569e2f5779fc31f1b719cd5d88f1ef980476eff79606623f8"
+    assert SPEC_VERSION == current["version"] == "6.28.0"
+    digest = "10e10a56753a0ebc6472d6c145be1dca5b419100f28ab125b26bf851a13827a3"
     assert SPEC_SHA256 == current["sha256"] == digest
-    assert hashlib.sha256((SPEC / "openapi-6.24.1.json").read_bytes()).hexdigest() == digest
-    assert (OPERATION_COUNT, SCHEMA_COUNT) == (250, 786) == (current["operations"], current["schemas"])
+    assert hashlib.sha256((SPEC / "openapi-6.28.0.json").read_bytes()).hexdigest() == digest
+    assert (OPERATION_COUNT, SCHEMA_COUNT) == (256, 806) == (current["operations"], current["schemas"])
     assert len(provenance["snapshots"]) == 1
-    assert sorted(path.name for path in SPEC.glob("openapi-*.json")) == ["openapi-6.24.1.json"]
+    assert sorted(path.name for path in SPEC.glob("openapi-*.json")) == ["openapi-6.28.0.json"]
 
 
 def test_refresh_tool_records_the_same_provenance_as_the_pin() -> None:
     refresh = _script("refresh_spec")
-    entry = refresh.snapshot((SPEC / "openapi-6.24.1.json").read_bytes(), "2026-12-12")
+    entry = refresh.snapshot((SPEC / "openapi-6.28.0.json").read_bytes(), "2026-12-15")
     assert entry == json.loads((SPEC / "provenance.json").read_bytes())["snapshots"][0]
 
 
@@ -76,8 +76,8 @@ def test_routing_generator_reproduces_the_checked_in_manifest() -> None:
     routing = _script("generate_routing")
     assert routing.build() == (SPEC / "routing-manifest.json").read_bytes()
     manifest = json.loads(routing.build())
-    assert manifest["version"] == "6.24.1"
-    assert len(manifest["capabilities"]) == 213
+    assert manifest["version"] == "6.28.0"
+    assert len(manifest["capabilities"]) == 218
     assert any(
         entry["resource"] == "torn" and entry["name"] == "rankedwartemplates" and entry["generic"]
         for entry in manifest["capabilities"]
@@ -169,7 +169,7 @@ def test_typing_report_lists_exactly_the_spec_only_escapes() -> None:
     """Every untyped field in the report has no schema in the spec or is a documented open map."""
     report = json.loads((SPEC / "typing-report.json").read_bytes())
     assert report["spec_version"] == SPEC_VERSION
-    schemas = json.loads((SPEC / "openapi-6.24.1.json").read_bytes())["components"]["schemas"]
+    schemas = json.loads((SPEC / "openapi-6.28.0.json").read_bytes())["components"]["schemas"]
     for entry in report["models"]["untyped"]:
         schema = schemas[entry["model"]]
         if "field" in entry:
@@ -194,8 +194,8 @@ def test_readme_numbers_and_versions_match_the_generated_inventory() -> None:
         "CSV operations": sum(op.media_type == "text/csv" for op in OPERATIONS.values()),
     }
     assert numbers == {
-        "exact operations": 250, "component schemas": 786, "selection helpers": 215,
-        "paginated operations": 72, "CSV operations": 3,
+        "exact operations": 256, "component schemas": 806, "selection helpers": 220,
+        "paginated operations": 74, "CSV operations": 3,
     }
     for label, value in numbers.items():
         assert re.search(rf"\*\*{value} {re.escape(label)}\*\*", readme), label
@@ -215,14 +215,14 @@ def test_readme_python_snippets_compile() -> None:
 
 
 def test_every_facade_has_all_capability_helpers_with_matching_sync_and_async_signatures() -> None:
-    """213 routing selections + 2 renamed-selection aliases callable on each facade, sync == async."""
+    """218 routing selections + 2 renamed-selection aliases callable on each facade, sync == async."""
     from torn_sdk import _generated_resources as facades
 
     manifest = json.loads((SPEC / "routing-manifest.json").read_bytes())
     overrides = json.loads((SPEC / "routing-overrides.json").read_bytes())
     names = [(entry["resource"], entry["name"]) for entry in manifest["capabilities"]]
     names += [tuple(key.split("/")) for key in overrides["renamed_selections"]]
-    assert len(names) == 215
+    assert len(names) == 220
     for resource, name in names:
         sync = getattr(facades, resource.capitalize())
         asynchronous = getattr(facades, f"Async{resource.capitalize()}")
@@ -266,7 +266,7 @@ def test_packaging_metadata() -> None:
     for pattern in re.findall(r'torn_sdk = \[(.*?)\]', pyproject)[0].split(","):
         assert list((ROOT / "src/torn_sdk").glob(pattern.strip().strip('"'))), pattern
     assert RuntimeConfig().user_agent == f"Torn-Python-SDK/{SDK_VERSION}"
-    assert SDK_VERSION == torn_sdk.__version__ == "1.1.0"
+    assert SDK_VERSION == torn_sdk.__version__ == "1.2.0"
 
 
 def test_renamed_selection_aliases_send_the_new_name_without_warnings() -> None:

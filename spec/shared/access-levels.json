@@ -1,6 +1,6 @@
 {
   "$comment": "Minimum key access level of every operation, derived from each operation's `key` parameter in the official spec.",
-  "spec_version": "6.24.1",
+  "spec_version": "6.28.0",
   "order": [
     "public",
     "minimal",
@@ -245,6 +245,10 @@
       "path": "/user/bazaar",
       "access": "limited"
     },
+    "getMyBloodType": {
+      "path": "/user/bloodtype",
+      "access": "minimal"
+    },
     "getMyBounties": {
       "path": "/user/bounties",
       "access": "public"
@@ -264,6 +268,10 @@
     "getMyCompanyEmployees": {
       "path": "/company/employees",
       "access": "public"
+    },
+    "getMyCompanyIncomeChart": {
+      "path": "/company/incomechart",
+      "access": "limited"
     },
     "getMyCompanyNews": {
       "path": "/company/news",
@@ -561,6 +569,10 @@
       "path": "/user/personalstats",
       "access": "public"
     },
+    "getMyPlayerLists": {
+      "path": "/user/playerlists",
+      "access": "limited"
+    },
     "getMyProfile": {
       "path": "/user/profile",
       "access": "public"
@@ -579,6 +591,10 @@
     },
     "getMyRacingRecords": {
       "path": "/user/racingrecords",
+      "access": "minimal"
+    },
+    "getMyReferrals": {
+      "path": "/user/referrals",
       "access": "minimal"
     },
     "getMyRefills": {
@@ -795,6 +811,14 @@
     },
     "getTornItemAmmo": {
       "path": "/torn/itemammo",
+      "access": "public"
+    },
+    "getTornItemBonuses": {
+      "path": "/torn/itembonuses",
+      "access": "public"
+    },
+    "getTornItemBonusesSpecific": {
+      "path": "/torn/{ids}/itembonuses",
       "access": "public"
     },
     "getTornItemDetails": {
